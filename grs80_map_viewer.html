@@ -825,6 +825,15 @@
   .rowBtn .ic{color:var(--slate);}
   .rowBtn .chev{margin-left:auto; color:#b3bfcc;}
   .verLine{text-align:center; font-size:10px; color:#a3afbc; margin:14px 0 4px; font-weight:700; letter-spacing:.01em;}
+  .contactLine{
+    display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
+    min-height:44px; margin:0 0 2px; padding:11px 10px;
+    border:1px solid var(--line); border-radius:12px; background:#f8fafd;
+    font-size:12px; font-weight:800; color:#7c8a99; letter-spacing:-.01em; text-align:center;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .contactLine b{color:var(--blue-d); font-weight:800; word-break:break-all;}
+  .contactLine:active{background:#eef2f8;}
 
   /* ---------- 토스트 ---------- */
   #toast{
@@ -1324,6 +1333,8 @@
         </button>
         <p class="note">기록은 이 브라우저에만 저장됩니다. 링크 주소(<b>.github.io</b>)에서만 열리며, 실수로 지우거나 복사하지 않도록 우클릭·저장 단축키가 막혀 있습니다.</p>
       </section>
+
+      <a class="contactLine" href="mailto:junjunpapa999@gmail.com" aria-label="문의 메일 보내기 junjunpapa999@gmail.com">문의 <b>junjunpapa999@gmail.com</b></a>
 
       <p class="verLine">GRS80 TM 역변환 · 현장조사 궤적 · 기록은 이 브라우저에만</p>
     </section>
