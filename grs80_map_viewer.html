@@ -9,7 +9,7 @@
 <title>현장조사 및 시설물 위치 관리 · GRS80 좌표</title>
 <style>
   :root{
-    --bg:#eef1f6; --card:#ffffff; --ink:#101a24; --muted:#6d7b8b; --line:#e4eaf2;
+    --bg:#edf3fb; --card:#ffffff; --ink:#101a24; --muted:#5b6b7d; --line:#e3eaf3;
 
     /* 기능별 포인트 색 */
     --green:#0ea472; --green-d:#0a7c55; --green-s:#e7f7f0; --green-l:#c8ebdc;
@@ -44,7 +44,7 @@
   /* ---------- 앱 틀 · 하단 4탭 ---------- */
   .app{
     max-width:560px; margin:0 auto;
-    padding:14px 14px calc(88px + env(safe-area-inset-bottom));
+    padding:calc(12px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom));
   }
   .view{animation:fade .18s ease both;}
   @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
@@ -77,23 +77,6 @@
   .tabDot{position:absolute; top:4px; right:calc(50% - 20px); width:6px; height:6px; border-radius:50%;
     background:var(--blue); box-shadow:0 0 0 2px #fff;}
 
-  /* ---------- 헤더 ---------- */
-  .head{display:flex; align-items:flex-start; gap:10px; padding:2px 2px 14px;}
-  .headMain{flex:1 1 auto; min-width:0;}
-  .brand{
-    display:inline-flex; align-items:center; gap:5px; padding:4px 10px 4px 8px; border-radius:999px;
-    background:var(--green-s); border:1px solid var(--green-l); color:var(--green-d);
-    font-size:11px; font-weight:800; letter-spacing:.02em;
-  }
-  h1{font-size:20px; line-height:1.28; margin:9px 0 0; letter-spacing:-.045em; font-weight:800; word-break:keep-all;}
-  .hbtn{
-    flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:#fff; border:1px solid #e7edf4;
-    color:#8b98a8; display:flex; align-items:center; justify-content:center;
-    box-shadow:0 1px 2px rgba(16,26,36,.03);
-  }
-  .hbtn .ic{width:18px; height:18px; stroke-width:1.8;}
-  .hbtn:active{background:#f1f5fa;}
-
   /* ---------- 카드 ---------- */
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--r);
@@ -101,10 +84,11 @@
     box-shadow:0 1px 2px rgba(16,26,36,.04), 0 10px 24px rgba(16,26,36,.045);
   }
   .cardHead{display:flex; align-items:center; gap:8px; margin:0 0 10px;}
-  .cardHead h2{font-size:15px; margin:0; letter-spacing:-.03em; font-weight:800; display:flex; align-items:center; gap:7px;}
+  .cardHead h2{font-size:15px; margin:0; letter-spacing:-.03em; font-weight:800; display:flex; align-items:center; gap:7px; min-width:0;}
+  .cardHead h2 > span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
   .countPill{
-    margin-left:auto; font-size:11.5px; font-weight:800; color:var(--slate);
-    background:var(--slate-s); border-radius:999px; padding:3px 9px; font-variant-numeric:tabular-nums;
+    margin-left:auto; flex:0 0 auto; font-size:11.5px; font-weight:800; color:var(--slate);
+    background:var(--slate-s); border-radius:999px; padding:3px 9px; font-variant-numeric:tabular-nums; white-space:nowrap;
   }
   .cIco{width:25px; height:25px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;}
   .cIco .ic{width:14px; height:14px; stroke-width:2.1;}
@@ -144,73 +128,127 @@
   .linkBtn{background:none; padding:8px 2px; font-size:12px; font-weight:800; color:var(--muted); display:inline-flex; align-items:center; gap:5px;}
   .linkBtn.danger{color:var(--rose);}
 
-  /* ---------- 홈 · 현재 위치 ---------- */
-  .gpsCard{position:relative; overflow:hidden;}
-  .gpsCard::after{
-    content:""; position:absolute; right:-40px; top:-46px; width:130px; height:130px; border-radius:50%;
-    background:radial-gradient(circle at 50% 50%, rgba(14,164,114,.10), rgba(14,164,114,0) 70%);
+  /* ---------- 홈 · 하늘색 히어로 배너 ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    margin:calc(-12px - env(safe-area-inset-top)) -14px 13px;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 20px;
+    background:linear-gradient(180deg,#d9eaff 0%,#e8f2ff 48%,#f6faff 100%);
+    border-radius:0 0 28px 28px;
+  }
+  .hero::after{
+    content:""; position:absolute; left:-12%; right:-12%; bottom:-64px; height:140px;
+    background:radial-gradient(58% 100% at 48% 0%, rgba(255,255,255,.92), rgba(255,255,255,0) 72%);
     pointer-events:none;
   }
-  .gpsHead{display:flex; align-items:center; gap:8px; position:relative;}
-  .gpsHead h2{font-size:15px; margin:0; letter-spacing:-.03em; font-weight:800;}
+  .heroIn{position:relative; display:flex; align-items:flex-start; gap:4px;}
+  .heroTxt{flex:1 1 auto; min-width:0; position:relative; z-index:2;}
+  .heroTitle{
+    margin:8px 0 0; font-size:clamp(22px,6.5vw,27px); line-height:1.25;
+    font-weight:900; color:#0e2136; letter-spacing:-.055em; word-break:keep-all;
+  }
+  .heroSub{
+    margin:11px 0 0; font-size:12.5px; line-height:1.52; font-weight:800; color:#485f7a;
+    letter-spacing:-.025em; word-break:keep-all;
+  }
+  .heroArt{flex:0 0 auto; width:clamp(96px,29vw,124px); height:auto; margin:28px -4px 0 0; position:relative; z-index:1;}
+  .heroGear{
+    position:absolute; top:0; right:0; z-index:3;
+    width:40px; height:40px; border-radius:50%; background:#fff;
+    display:flex; align-items:center; justify-content:center; color:#1d3550;
+    border:1px solid #e4edfa;
+    box-shadow:0 2px 5px rgba(15,33,61,.10), 0 10px 20px rgba(15,33,61,.10);
+  }
+  .heroGear:active{background:#eff5ff;}
+  .heroGear .ic{width:20px; height:20px; stroke-width:2;} 
+
+  /* ---------- 홈 · 현재 위치 ---------- */
+  .gpsCard{position:relative; padding:15px 15px 13px;}
+  .gpsTop{display:flex; align-items:flex-start; gap:10px;}
+  .gpsIc{
+    flex:0 0 auto; width:38px; height:38px; border-radius:13px;
+    background:linear-gradient(180deg,#e7f9ef,#d5f2e2); color:#07873f;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 0 0 1px rgba(9,150,80,.08);
+  }
+  .gpsIc .ic{width:22px; height:22px; stroke-width:2.2;}
+  .gpsTxt{flex:1 1 auto; min-width:0;}
+  .gpsTxt h2{font-size:16.5px; margin:1px 0 0; letter-spacing:-.035em; font-weight:900; color:#0f1c2a;}
+  .gpsMsg{
+    font-size:12px; color:#5c6c7e; margin:3px 0 0; line-height:1.42;
+    word-break:keep-all; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+  }
+  .gpsMsg.err{color:#c0392b;}
   .stateTag{
-    margin-left:auto; display:inline-flex; align-items:center; gap:5px; max-width:62%;
-    font-size:11.5px; font-weight:800; color:var(--muted); background:#f2f5f9;
-    border:1px solid #e9eef5; border-radius:999px; padding:4px 10px;
+    flex:0 0 auto; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; max-width:42%;
+    font-size:11px; font-weight:900; color:#75849a; background:#f1f4f8;
+    border:1px solid #e6ecf3; border-radius:999px; padding:5px 10px;
     font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .stateTag.on{color:var(--green-d); background:var(--green-s); border-color:var(--green-l);}
-  .stateTag.err{color:var(--rose); background:var(--rose-s); border-color:var(--rose-l);}
+  .stateTag.on{color:#067a3d; background:#e2f8ec; border-color:#bbe7d0;}
+  .stateTag.err{color:#b03127; background:#fdecea; border-color:#f7ccc8;}
   .dot{width:6px; height:6px; border-radius:50%; background:#b9c4d1; flex:0 0 auto;}
-  .dot.on{background:var(--green); box-shadow:0 0 0 3px rgba(14,164,114,.16);}
+  .dot.on{background:#0ba85a; box-shadow:0 0 0 3px rgba(11,168,90,.16);}
   .dot.err{background:var(--rose);}
-  .gpsMsg{font-size:12.5px; color:var(--muted); margin:9px 0 13px; line-height:1.5; word-break:keep-all; font-weight:600;}
-  .gpsMsg.err{color:var(--rose);}
-  .gpsRow{display:flex; gap:8px;}
-  .bigBtn{
-    flex:1 1 auto; min-width:0; height:52px; border-radius:14px;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    font-size:15px; font-weight:800; letter-spacing:-.02em;
-    background:linear-gradient(180deg,#e9f8f1,#dcf3e9);
-    border:1px solid var(--green-l); color:var(--green-d);
-    transition:transform .12s ease, background .16s ease;
+  .cta{
+    width:100%; height:57px; margin-top:13px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    background:linear-gradient(180deg,#12b052 0%,#008a3b 100%);
+    color:#fff; font-size:17px; font-weight:900; letter-spacing:-.025em;
+    box-shadow:0 9px 20px rgba(0,138,59,.30), inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .12s ease, box-shadow .16s ease;
   }
-  .bigBtn .ic{width:19px; height:19px; color:var(--green);}
-  .bigBtn:active{transform:translateY(1px); background:#d5efe3;}
-  .bigBtn.on{background:#ffffff; border-color:var(--green-l); color:var(--green-d);}
-  .bigBtn.on .ic{color:var(--green);}
-  .saveBtn{
-    flex:0 0 auto; height:52px; padding:0 15px; border-radius:14px; display:flex; align-items:center; gap:6px;
-    background:var(--green-s); border:1px solid var(--green-l); color:var(--green-d); font-size:13.5px; font-weight:800;
-    box-shadow:0 1px 2px rgba(16,26,36,.04);
+  .cta:active{transform:translateY(1px); box-shadow:0 5px 12px rgba(0,138,59,.26);}
+  .cta .ic{width:22px; height:22px; stroke-width:2.2; color:#fff;}
+  .cta.waiting{background:linear-gradient(180deg,#9aa6b4,#778492); box-shadow:0 8px 18px rgba(90,105,125,.22);}
+  .cta.err{background:linear-gradient(180deg,#e0574a,#bf3a2d); box-shadow:0 8px 18px rgba(191,58,45,.26);}
+  .gpsFoot{display:flex; align-items:center; gap:7px; margin-top:9px; min-height:0;}
+  .gpsCoord{
+    flex:1 1 auto; min-width:0; font-size:10.5px; color:#7d8ea1; font-weight:800;
+    font-variant-numeric:tabular-nums; line-height:1.4; word-break:keep-all;
   }
-  .saveBtn:active{background:var(--green-s);}
-  .gpsCoord{font-size:10.5px; color:#95a2b1; margin-top:9px; font-variant-numeric:tabular-nums; min-height:0;}
+  .linkSave{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; height:31px; padding:0 11px;
+    border-radius:999px; background:#e9f8f0; border:1px solid #c6ebd8; color:#077a42;
+    font-size:11.5px; font-weight:900; letter-spacing:-.02em;
+  }
+  .linkSave .ic{width:13px; height:13px; stroke-width:2.4;}
+  .linkOff{
+    flex:0 0 auto; height:31px; padding:0 10px; border-radius:999px; background:#f2f5f9;
+    border:1px solid var(--line); color:#64748b; font-size:11.5px; font-weight:800;
+  }
 
-  /* ---------- 홈 · 2열 큰 카드 ---------- */
-  .quickGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 12px;}
-  .quickCard{
-    display:flex; flex-direction:column; align-items:center; gap:1px; padding:17px 10px 15px;
-    background:#fff; border:1px solid var(--line); border-radius:var(--r);
-    box-shadow:0 1px 2px rgba(16,26,36,.04), 0 10px 22px rgba(16,26,36,.04);
+  /* ---------- 홈 · 2×2 색상 메뉴 ---------- */
+  .actGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px;}
+  .actCard{
+    position:relative; display:flex; align-items:center; gap:8px; min-height:86px;
+    padding:12px 10px; border-radius:16px; color:#fff; text-align:left;
+    box-shadow:0 6px 16px rgba(16,26,36,.18), inset 0 1px 0 rgba(255,255,255,.24);
     transition:transform .12s ease;
   }
-  .quickCard:active{transform:translateY(1px);}
-  .quickCard .qIco{
-    width:44px; height:44px; border-radius:15px; display:flex; align-items:center; justify-content:center;
-    margin-bottom:8px;
+  .actCard:active{transform:translateY(1px);}
+  .actIco{flex:0 0 auto; width:26px; height:26px; display:flex; align-items:center; justify-content:center;}
+  .actIco .ic{width:25px; height:25px; stroke-width:2.2; color:#fff;}
+  .actTxt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .actTxt b{font-size:15px; font-weight:900; letter-spacing:-.04em; line-height:1.18; color:#fff;}
+  .actTxt i{
+    font-style:normal; font-size:10.5px; font-weight:800; line-height:1.3; letter-spacing:-.03em;
+    color:rgba(255,255,255,.95); word-break:keep-all;
   }
-  .quickCard .qIco .ic{width:22px; height:22px; stroke-width:1.9;}
-  .qTitle{font-size:15.5px; font-weight:800; letter-spacing:-.03em;}
-  .qSub{font-size:11.5px; font-weight:700; color:var(--muted);}
-  .qBlue{border-color:#dbe9fb;} .qBlue .qIco{background:var(--blue-s); color:var(--blue-d);}
-  .qBlue .qTitle{color:#16233a;}
-  .qAmber{border-color:#f6e5c9;} .qAmber .qIco{background:var(--amber-s); color:var(--amber-d);}
+  .actChev{
+    flex:0 0 auto; width:19px; height:19px; border-radius:50%; background:rgba(255,255,255,.28);
+    display:flex; align-items:center; justify-content:center; color:#fff;
+  }
+  .actChev .ic{width:10px; height:10px; stroke-width:2.8;}
+  .actBlue{background:linear-gradient(150deg,#1a8bf0 0%,#0055c6 100%);}
+  .actOrange{background:linear-gradient(150deg,#ff9b1f 0%,#ed6800 100%);}
+  .actViolet{background:linear-gradient(150deg,#9a4dff 0%,#6925c8 100%);}
+  .actTeal{background:linear-gradient(150deg,#18b6b6 0%,#007c7d 100%);}
 
   /* ---------- 검색 ---------- */
   .searchBox{
-    display:flex; align-items:center; gap:8px; height:44px; padding:0 12px;
-    border-radius:12px; background:#f6f8fc; border:1px solid var(--line); color:#8b98a8;
+    display:flex; align-items:center; gap:8px; height:46px; padding:0 12px;
+    border-radius:12px; background:#f5f8fd; border:1px solid var(--line); color:#7d8ea1;
   }
   .searchBox input{
     flex:1 1 auto; min-width:0; border:0; background:none; outline:none;
@@ -224,22 +262,34 @@
   }
 
   /* ---------- 홈 시설 목록 ---------- */
-  .homeList{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-direction:column; gap:3px;}
-  .homeRowBtn{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:9px 7px; border-radius:13px;}
-  .homeRowBtn:active{background:#f4f7fb;}
-  .hThumb{
-    flex:0 0 auto; width:40px; height:40px; border-radius:12px; overflow:hidden;
-    display:flex; align-items:center; justify-content:center; background:var(--teal-s); color:var(--teal);
+  .cntBtn{
+    margin-left:auto; display:inline-flex; align-items:center; gap:1px; padding:4px 5px 4px 10px;
+    border-radius:999px; background:#eaf2fd; color:#175fbe; font-size:13px; font-weight:900;
+    font-variant-numeric:tabular-nums; letter-spacing:-.02em;
   }
+  .cntBtn .ic{width:13px; height:13px; stroke-width:2.8;}
+  .cntBtn:active{background:#dce9fb;}
+  .layers{width:27px; height:27px; border-radius:9px; background:#eef1f8; color:#3d4f66; display:inline-flex; align-items:center; justify-content:center;}
+  .layers .ic{width:15px; height:15px; stroke-width:2.1;}
+  .homeList{list-style:none; margin:9px 0 0; padding:0; display:flex; flex-direction:column;}
+  .homeList li + li .homeRowBtn{border-top:1px solid #eef2f8;}
+  .homeRowBtn{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:9px 2px; border-radius:12px;}
+  .homeRowBtn:active{background:#f4f8fd;}
+  .hThumb{
+    flex:0 0 auto; width:48px; height:48px; border-radius:11px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; background:#eef3f9; color:#8a99ab;
+  }
+  .hThumb .ic{width:20px; height:20px; stroke-width:1.9;}
   .hThumb img{width:100%; height:100%; object-fit:cover; display:block;}
   .hBody{flex:1 1 auto; min-width:0;}
-  .hName{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .hSub{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .hDist{
-    flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--blue-d); background:var(--blue-s);
-    border:1px solid var(--blue-l); border-radius:999px; padding:2px 7px; font-variant-numeric:tabular-nums;
+  .hName{display:block; font-size:14.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#101a24;}
+  .hSub{
+    display:flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; color:#5c6c7e;
+    margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums;
   }
-  .hChev{flex:0 0 auto; color:#c0cad6; display:flex; align-items:center;}
+  .hSub .ic{width:11px; height:11px; stroke-width:2.3; flex:0 0 auto; color:#8a99ab;}
+  .hChev{flex:0 0 auto; color:#b7c3d1; display:flex; align-items:center;}
+  .hChev .ic{width:17px; height:17px; stroke-width:2.4;}
 
   /* ---------- 지도 탭 · GPS 미니 바 ---------- */
   .gpsMini{
@@ -524,6 +574,161 @@
   .warn{background:var(--amber-s); border:1px solid var(--amber-l); color:var(--amber-d);}
   .regFootSpace{height:12px;}
 
+  /* ---------- 현장조사(조사 궤적) ---------- */
+  .trackCard{padding:15px;}
+  .countPill.live{color:#b3261e; background:#fdeceb; border:1px solid #f6cfcb;}
+  .trackStats{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:11px 0 10px;}
+  .trackStats > div{
+    display:flex; flex-direction:column; align-items:center; gap:1px; padding:9px 4px;
+    border-radius:12px; background:#f4f8fd; border:1px solid var(--line);
+  }
+  .trackStats b{font-size:16px; font-weight:900; letter-spacing:-.04em; font-variant-numeric:tabular-nums; color:#0f1c2a;}
+  .trackStats span{font-size:10px; font-weight:800; color:#7a8a9d;}
+  .trackCanvas{
+    position:relative; border-radius:14px; overflow:hidden; margin:0 0 11px;
+    border:1px solid #e3ebf6; background-color:#f7fbff;
+    background-image:linear-gradient(0deg,#eaf1fa 1px,transparent 1px),linear-gradient(90deg,#eaf1fa 1px,transparent 1px);
+    background-size:26px 26px, 26px 26px;
+  }
+  .trackCanvas > svg{display:block; width:100%; height:auto;}
+  .trackHint{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:11.5px; font-weight:800; color:#8493a5; padding:16px; line-height:1.55; word-break:keep-all;
+  }
+  .trackActs{display:flex; gap:7px;}
+  .trackActs .btn{flex:1 1 0; min-width:0; font-size:12.5px; padding:0 8px;}
+  .btn.go{background:linear-gradient(180deg,#12b052,#008a3b); border-color:#008a3b; color:#fff; box-shadow:0 6px 14px rgba(0,138,59,.22);}
+  .btn.stop{background:linear-gradient(180deg,#ef5b4c,#cf3b2c); border-color:#cf3b2c; color:#fff; box-shadow:0 6px 14px rgba(207,59,44,.22);}
+  .btn.violet{background:linear-gradient(180deg,#9a4dff,#7a2fd6); border-color:#7a2fd6; color:#fff; box-shadow:0 6px 14px rgba(122,47,214,.2);}
+  .svRow{display:flex; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid #eef2f8;}
+  .svRow:last-child{border-bottom:0;}
+  .svRowIc{
+    flex:0 0 auto; width:34px; height:34px; border-radius:11px; background:#f2ecff; color:#6a25c8;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .svRowIc .ic{width:16px; height:16px; stroke-width:2.1;}
+  .svRowBody{flex:1 1 auto; min-width:0;}
+  .svRowName{font-size:13px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .svRowSub{
+    font-size:11px; color:#5c6c7e; font-weight:700; margin-top:1px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums;
+  }
+  .svRowActs{flex:0 0 auto; display:flex; gap:4px;}
+  .svRowActs .ibtn.sm{height:32px; padding:0 9px; font-size:11.5px;}
+
+  /* ---------- 현장조사 시트 ---------- */
+  .svTag{color:#6a25c8; background:#f3ecff; border-color:#e2d4fc;}
+  .svGps{display:flex; align-items:center; gap:9px; padding:10px 11px; border-radius:13px; background:#f6f9fe; border:1px solid var(--line); margin:0 0 11px;}
+  .svGps.on{background:#eafaf1; border-color:#c6ebd8;}
+  .svGps.err{background:#fdecea; border-color:#f7ccc8;}
+  .svIco{flex:0 0 auto; width:34px; height:34px; border-radius:11px; background:#e8f0fc; color:#1b62b6; display:flex; align-items:center; justify-content:center;}
+  .svGps.on .svIco{background:#d8f3e4; color:#07873f;}
+  .svIco .ic{width:18px; height:18px; stroke-width:2.1;}
+  .svGpsTxt{flex:1 1 auto; min-width:0;}
+  .svGpsTxt b{display:block; font-size:12.5px; font-weight:900; letter-spacing:-.02em;}
+  .svGpsTxt span{display:block; font-size:11px; color:#5c6c7e; font-weight:700; margin-top:1px; font-variant-numeric:tabular-nums; word-break:keep-all; line-height:1.35;}
+  .svGps .btn{flex:0 0 auto;}
+  .svMeter{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:0 0 11px;}
+  .svMeter > div{display:flex; flex-direction:column; align-items:center; padding:10px 3px; border-radius:13px; background:#fff; border:1px solid var(--line); box-shadow:0 1px 2px rgba(16,26,36,.04);}
+  .svMeter b{font-size:19px; font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; color:#0f1c2a;}
+  .svMeter span{font-size:10px; font-weight:800; color:#7a8a9d; margin-top:1px;}
+  .svCanvas{
+    position:relative; border-radius:14px; border:1px solid #e3ebf6; overflow:hidden; margin:0 0 11px;
+    background-color:#f7fbff;
+    background-image:linear-gradient(0deg,#eaf1fa 1px,transparent 1px),linear-gradient(90deg,#eaf1fa 1px,transparent 1px);
+    background-size:22px 22px, 22px 22px;
+  }
+  .svCanvas > svg{display:block; width:100%; height:auto;}
+
+  /* ---------- OSM 배경 지도 (Leaflet) ---------- */
+  .mapBox{position:absolute; inset:0; z-index:2; border-radius:13px; overflow:hidden; background:#e9f0f8;}
+  .mapBox .osmMap{position:absolute; inset:0; width:100%; height:100%;}
+  .mapBox .leaflet-container{
+    width:100%; height:100%; font-family:inherit; background:#e9f0f8;
+    outline:none; -webkit-tap-highlight-color:transparent;
+  }
+  .mapBox .leaflet-control-zoom{
+    border:1px solid #cfdaea; border-radius:9px; overflow:hidden;
+    box-shadow:0 2px 6px rgba(16,26,36,.16); margin:6px 0 0 6px;
+  }
+  .mapBox .leaflet-control-zoom a{
+    width:26px; height:26px; line-height:25px; font-size:15px; color:#33414f; background:#fff;
+  }
+  .mapBox .leaflet-control-zoom a:hover{background:#f2f7fd;}
+  .mapBox .leaflet-control-attribution{
+    font-size:9px; line-height:1.25; padding:0 4px; color:#41505f;
+    background:rgba(255,255,255,.82); border-radius:5px 0 0 0;
+  }
+  .mapBox .leaflet-control-attribution a{color:#2b6cb0;}
+  .mapBox .leaflet-control-scale-line{
+    font-size:9px; line-height:1.2; padding:1px 4px; color:#33414f; font-weight:800;
+    border-color:#8595a8; background:rgba(255,255,255,.85);
+  }
+  .mapBox .leaflet-bottom,.mapBox .leaflet-right .leaflet-control{margin:0 0 2px 0;}
+  .mapBox .leaflet-left .leaflet-control{margin-left:6px;}
+  .osmPin{
+    display:flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; background:#6a25c8; border:2.5px solid #fff;
+    box-shadow:0 2px 7px rgba(16,26,36,.4);
+  }
+  .osmPin svg{display:block;}
+  .mapNote{
+    display:flex; align-items:center; gap:5px; margin:-3px 1px 10px;
+    font-size:10.5px; font-weight:800; color:#7b8a9c; line-height:1.4; word-break:keep-all;
+  }
+  .mapNote .ic{width:12px; height:12px; stroke-width:2.4; color:#9aa8b8;}
+  .svActs{display:flex; gap:7px; margin:0 0 4px;}
+  .svActs .btn{flex:1 1 0; min-width:0; font-size:13.5px;}
+  .svPhotoRow{display:flex; gap:6px; flex-wrap:wrap; margin:9px 0 4px;}
+  .svPhotoRow .thumb{width:66px; height:66px;}
+  .svPhotoRow .thumb .cap{
+    position:absolute; left:0; right:0; bottom:0; background:rgba(12,20,30,.62); color:#fff;
+    font-size:8.5px; font-weight:800; text-align:center; padding:1px 0; font-variant-numeric:tabular-nums;
+  }
+  .svSave{border-top:1px solid var(--line); padding-top:12px; margin-top:12px;}
+  .svSaveHead{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:900; color:#37424f; margin:0 0 9px;}
+  .svSaveHead .ic{width:15px; height:15px; color:#6a25c8;}
+
+  /* ---------- 점검 상태 · 화면 유지 · 내보내기 ---------- */
+  .stPill{
+    display:inline-flex; align-items:center; gap:3px; flex:0 0 auto;
+    font-size:10px; font-weight:900; letter-spacing:-.02em; border-radius:999px;
+    padding:2px 7px; border:1px solid transparent; line-height:1.5; white-space:nowrap;
+  }
+  .stPill .ic{width:10px; height:10px; stroke-width:2.6;}
+  .st-normal{color:#067a3d; background:#e2f8ec; border-color:#bbe7d0;}
+  .st-check{color:#9a5b00; background:#fff3dd; border-color:#f6dcae;}
+  .st-done{color:#0b5aa8; background:#e6f1fd; border-color:#c3ddf8;}
+  .stLabel{font-size:11px; font-weight:800; color:#5c6c7e; margin:11px 0 0; letter-spacing:-.01em;}
+  .stLabel em{font-style:normal; color:#9aa7b5; font-weight:700;}
+  .stPick{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:9px 0 0;}
+  .stOpt{
+    height:38px; border-radius:11px; border:1px solid var(--line); background:#f7f9fc;
+    color:#5d6c7d; font-size:11.5px; font-weight:900; letter-spacing:-.02em;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stOpt.on{background:#fff; border-color:#9cc7ef; color:#0b5aa8; box-shadow:inset 0 0 0 2px #e6f1fd;}
+  .stOpt.on.st-normal{background:#e2f8ec; border-color:#8fdcb3; color:#067a3d; box-shadow:none;}
+  .stOpt.on.st-check{background:#fff3dd; border-color:#f0c982; color:#9a5b00; box-shadow:none;}
+  .stOpt.on.st-done{background:#e6f1fd; border-color:#9cc7ef; color:#0b5aa8; box-shadow:none;}
+  .flagChips{display:flex; gap:5px; overflow-x:auto; padding:0 0 2px; margin:0 0 2px; scrollbar-width:none;}
+  .flagChips::-webkit-scrollbar{display:none;}
+  .flagChips .chip{height:29px; padding:0 9px; font-size:10.5px; gap:4px;}
+  .flagChips .chip .n{font-size:9px; padding:1px 4px;}
+  .chip.on.st-normal{background:#e2f8ec; border-color:#bbe7d0; color:#067a3d;}
+  .chip.on.st-check{background:#fff3dd; border-color:#f6dcae; color:#9a5b00;}
+  .chip.on.st-done{background:#e6f1fd; border-color:#c3ddf8; color:#0b5aa8;}
+  .hTop{display:flex; align-items:center; gap:6px; min-width:0;}
+  .hTop .hName{flex:0 1 auto;}
+  .wakePill{
+    display:inline-flex; align-items:center; gap:3px; flex:0 0 auto;
+    font-size:9.5px; font-weight:900; color:#067a3d; background:#e2f8ec;
+    border:1px solid #bbe7d0; border-radius:999px; padding:2px 7px; margin-left:6px;
+  }
+  .wakePill .ic{width:10px; height:10px; stroke-width:2.4;}
+  .expRow{display:flex; gap:7px; margin-top:8px;}
+  .expRow .btn{flex:1 1 0; min-width:0; font-size:12px;}
+
   /* ---------- 시트(공유·도움말·이동) ---------- */
   .sheetWrap{position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center;}
   .sheetBackdrop{position:absolute; inset:0; background:rgba(12,20,30,.42); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);}
@@ -676,10 +881,15 @@
   @media (min-width:720px){
     .app{max-width:720px; padding:22px 22px calc(96px + env(safe-area-inset-bottom));}
     .tabInner{max-width:720px;}
-    .quickGrid{gap:14px;}
+    .hero{
+      margin:calc(-22px - env(safe-area-inset-top)) -22px 16px;
+      padding:calc(22px + env(safe-area-inset-top)) 22px 26px;
+    }
+    .heroTitle{font-size:30px;}
+    .heroArt{width:150px;}
+    .actGrid{gap:14px;}
     .sheet{max-width:620px;}
     .regSheet{max-height:90vh; height:auto; min-height:70vh; border-radius:22px 22px 0 0;}
-    h1{font-size:22px;}
   }
 </style>
 </head>
@@ -725,6 +935,11 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.9" cy="10.9" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol>
   <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.2v7.6M8.2 12h7.6"/></symbol>
   <symbol id="i-chevR" viewBox="0 0 24 24"><path d="M9.4 5.8 15.6 12l-6.2 6.2"/></symbol>
+  <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4"/><path d="M12 8.2v7.6M8.2 12h7.6"/></symbol>
+  <symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect x="5" y="5.2" width="14" height="15.2" rx="2.4"/><path d="M9 5.2V3.6h6v1.6M8.8 12.8l2.1 2.1 4.3-4.3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.2 21 7.8l-9 4.6-9-4.6 9-4.6Z"/><path d="M3 12.2l9 4.6 9-4.6M3 16.4l9 4.6 9-4.6"/></symbol>
+  <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8" opacity=".55"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.2l2.6 2.5 4.9-4.9"/></symbol>
 </svg>
 
 <section class="lockWrap hidden" id="lockScreen" aria-live="polite">
@@ -742,62 +957,99 @@
 
 <main class="app" id="appMain">
 
-  <header class="head">
-    <div class="headMain">
-      <div class="brand">
-        <svg class="ic xs"><use href="#i-pin"/></svg>
-        <span>GRS80 좌표 · GPS</span>
-      </div>
-      <h1>현장조사 및 시설물 위치 관리</h1>
-    </div>
-    <button type="button" class="hbtn" id="helpBtn" aria-label="사용법 보기">
-      <svg class="ic"><use href="#i-help"/></svg>
-    </button>
-  </header>
-
   <div class="views">
 
     <!-- ============ 홈 탭 ============ -->
     <section class="view" id="viewHome" aria-label="홈">
 
+      <div class="hero">
+        <div class="heroIn">
+          <div class="heroTxt">
+            <h1 class="heroTitle">현장조사 및<br>시설물 위치 관리</h1>
+            <p class="heroSub">현장에 설치된 시설물의 위치를<br>쉽게 찾고 관리하는 앱</p>
+          </div>
+          <svg class="heroArt" viewBox="0 0 140 134" aria-hidden="true" focusable="false">
+            <ellipse cx="70" cy="129" rx="46" ry="6" fill="#9dbfe2" opacity=".4"/>
+            <g stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
+              <path d="M6 80 48 66 48 116 6 130Z" fill="#a6d98b"/>
+              <path d="M48 66 92 80 92 130 48 116Z" fill="#eef6ff"/>
+              <path d="M92 80 134 66 134 116 92 130Z" fill="#8ecb68"/>
+            </g>
+            <g stroke="none">
+              <path d="M13 92 34 83 34 96 13 105Z" fill="#c4e8ae"/>
+              <path d="M13 110 34 101 34 112 13 121Z" fill="#8fcd6d"/>
+              <path d="M106 83 127 92 127 105 106 96Z" fill="#c4e8ae"/>
+              <path d="M106 101 127 110 127 121 106 112Z" fill="#8fcd6d"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".95">
+              <path d="M52 78 88 88M52 96 88 106M52 114 88 124"/>
+            </g>
+            <ellipse cx="70" cy="99" rx="17.5" ry="6.8" fill="none" stroke="#cfe6ff" stroke-width="4.4"/>
+            <ellipse cx="70" cy="99" rx="17.5" ry="6.8" fill="none" stroke="#1f7aeb" stroke-width="4.2"/>
+            <ellipse cx="70" cy="99" rx="7.5" ry="2.7" fill="none" stroke="#1f7aeb" stroke-width="2.8"/>
+            <path d="M70 8c-13.4 0-24.2 10.8-24.2 24.1 0 16.4 24.2 40.6 24.2 40.6s24.2-24.2 24.2-40.6C94.2 18.8 83.4 8 70 8Z" fill="#f43b3b" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="70" cy="32" r="8.2" fill="#ffffff"/>
+          </svg>
+          <button type="button" class="heroGear" id="heroSettingsBtn" aria-label="설정 열기">
+            <svg class="ic"><use href="#i-gear"/></svg>
+          </button>
+        </div>
+      </div>
+
       <section class="card gpsCard">
-        <div class="gpsHead">
-          <h2>현재 위치</h2>
+        <div class="gpsTop">
+          <span class="gpsIc"><svg class="ic"><use href="#i-target"/></svg></span>
+          <div class="gpsTxt">
+            <h2>현재 위치</h2>
+            <p class="gpsMsg" id="gpsMsg">위치를 켜면 시설까지 거리와 방향을 확인할 수 있습니다.</p>
+          </div>
           <span class="stateTag" id="gpsTag">
             <span class="dot" id="gpsDot"></span>
             <span id="gpsTitle">GPS 꺼짐</span>
             <span id="gpsAcc"></span>
           </span>
         </div>
-        <p class="gpsMsg" id="gpsMsg">위치를 켜면 시설까지 거리와 방향을 확인할 수 있습니다.</p>
-        <div class="gpsRow">
-          <button type="button" class="bigBtn" id="gpsBtn">
-            <svg class="ic"><use href="#i-nav"/></svg><span class="t">현재 위치 확인</span>
+        <button type="button" class="cta" id="gpsBtn">
+          <svg class="ic"><use href="#i-nav"/></svg><span class="t">내 위치 확인하기</span>
+        </button>
+        <div class="gpsFoot">
+          <div class="gpsCoord" id="gpsCoord"></div>
+          <button type="button" class="linkSave hidden" id="gpsSaveBtn">
+            <svg class="ic"><use href="#i-plus"/></svg><span>현 위치 저장</span>
           </button>
-          <button type="button" class="saveBtn hidden" id="gpsSaveBtn">
-            <svg class="ic s"><use href="#i-plus"/></svg><span>현 위치 저장</span>
-          </button>
+          <button type="button" class="linkOff hidden" id="gpsOffBtn">위치 끄기</button>
         </div>
-        <div class="gpsCoord" id="gpsCoord"></div>
       </section>
 
-      <div class="quickGrid">
-        <button type="button" class="quickCard qBlue" id="goFindBtn">
-          <span class="qIco"><svg class="ic"><use href="#i-route"/></svg></span>
-          <span class="qTitle">위치 찾기</span>
-          <span class="qSub">거리 · 방향</span>
+      <div class="actGrid">
+        <button type="button" class="actCard actBlue" id="goFindBtn">
+          <span class="actIco"><svg class="ic"><use href="#i-search"/></svg></span>
+          <span class="actTxt"><b>시설물 찾기</b><i>지도에서 위치·경로 확인</i></span>
+          <span class="actChev"><svg class="ic"><use href="#i-chevR"/></svg></span>
         </button>
-        <button type="button" class="quickCard qAmber" id="goRegisterBtn">
-          <span class="qIco"><svg class="ic"><use href="#i-plus-circle"/></svg></span>
-          <span class="qTitle">시설 등록</span>
-          <span class="qSub">좌표 · 정보</span>
+        <button type="button" class="actCard actOrange" id="goRegisterBtn">
+          <span class="actIco"><svg class="ic"><use href="#i-plus-square"/></svg></span>
+          <span class="actTxt"><b>시설물 등록</b><i>새 시설물 정보 추가</i></span>
+          <span class="actChev"><svg class="ic"><use href="#i-chevR"/></svg></span>
+        </button>
+        <button type="button" class="actCard actViolet" id="goSurveyBtn">
+          <span class="actIco"><svg class="ic"><use href="#i-clipboard-check"/></svg></span>
+          <span class="actTxt"><b>현장조사</b><i>조사기록·사진 등록</i></span>
+          <span class="actChev"><svg class="ic"><use href="#i-chevR"/></svg></span>
+        </button>
+        <button type="button" class="actCard actTeal" id="goListBtn">
+          <span class="actIco"><svg class="ic"><use href="#i-list"/></svg></span>
+          <span class="actTxt"><b>시설물 목록</b><i>저장된 시설물 관리</i></span>
+          <span class="actChev"><svg class="ic"><use href="#i-chevR"/></svg></span>
         </button>
       </div>
 
-      <section class="card">
+      <section class="card" id="homeListCard">
         <div class="cardHead">
-          <h2><span class="cIco cTeal"><svg class="ic"><use href="#i-pin"/></svg></span>저장된 시설물</h2>
-          <span class="countPill" id="homeCount">0곳</span>
+          <h2><span class="layers"><svg class="ic"><use href="#i-layers"/></svg></span>저장된 시설물</h2>
+          <button type="button" class="cntBtn" id="homeCountBtn" aria-label="시설 목록으로 이동">
+            <span id="homeCount">0곳</span><svg class="ic"><use href="#i-chevR"/></svg>
+          </button>
         </div>
         <label class="searchBox" for="homeSearch">
           <svg class="ic s"><use href="#i-search"/></svg>
@@ -816,6 +1068,40 @@
         <span class="miniTxt" id="gpsMiniTxt">GPS 꺼짐 · 위치를 켜면 거리·방향</span>
         <button type="button" class="miniBtn" id="gpsMiniBtn">켜기</button>
       </div>
+
+      <!-- 현장조사 궤적 -->
+      <section class="card trackCard" id="trackCard">
+        <div class="cardHead">
+          <h2><span class="layers"><svg class="ic"><use href="#i-route"/></svg></span><span id="trackTitle">조사 궤적</span></h2>
+          <span class="countPill" id="trackState">기록 없음</span>
+          <span class="wakePill hidden" id="trackWakePill"><svg class="ic"><use href="#i-gps"/></svg>화면 유지</span>
+        </div>
+        <div class="trackStats">
+          <div><b id="trackDist">0 m</b><span>연장</span></div>
+          <div><b id="trackTime">00:00:00</b><span>경과 시간</span></div>
+          <div><b id="trackPts">0</b><span>기록 점</span></div>
+        </div>
+        <div class="trackCanvas">
+          <svg id="trackSvg" viewBox="0 0 320 172" aria-label="조사 궤적"></svg>
+          <div class="mapBox hidden" id="trackMapBox"><div class="osmMap" id="trackMap" aria-label="조사 궤적 지도"></div></div>
+          <div class="trackHint" id="trackHint">현장조사를 시작하면<br>지나온 길이 여기에 그려집니다.</div>
+        </div>
+        <p class="mapNote hidden" id="trackMapNote">
+          <svg class="ic"><use href="#i-map"/></svg>지도 타일을 불러오지 못해 간이 궤적으로 표시합니다.
+        </p>
+        <div class="trackActs" id="trackActs"></div>
+        <div class="expRow hidden" id="trackExp"></div>
+      </section>
+
+      <!-- 저장된 조사 기록 -->
+      <section class="card" id="surveyListCard">
+        <div class="cardHead">
+          <h2><span class="layers"><svg class="ic"><use href="#i-clipboard-check"/></svg></span>조사 기록</h2>
+          <span class="countPill" id="surveyCount">0건</span>
+        </div>
+        <ul class="histList" id="surveyList" style="margin-top:2px"></ul>
+        <div class="emptyBox hidden" id="surveyEmpty">저장된 조사 기록이 없습니다.<br>홈의 <b>현장조사</b>로 이동한 길과 사진을 기록해 보세요.</div>
+      </section>
 
       <section class="card" id="targetCard">
         <div id="targetEmpty" class="emptyState">
@@ -929,6 +1215,7 @@
         </label>
 
         <div class="chips" id="folderChips"></div>
+        <div class="flagChips" id="flagChips"></div>
         <ul class="histList" id="facList"></ul>
         <div class="emptyBox hidden" id="listEmpty">저장한 시설물이 없습니다. 아래 <b>새 시설 등록</b>으로 추가하세요.</div>
       </section>
@@ -1038,7 +1325,7 @@
         <p class="note">기록은 이 브라우저에만 저장됩니다. 링크 주소(<b>.github.io</b>)에서만 열리며, 실수로 지우거나 복사하지 않도록 우클릭·저장 단축키가 막혀 있습니다.</p>
       </section>
 
-      <p class="verLine">GRS80 TM 역변환 · 기록은 이 브라우저에만</p>
+      <p class="verLine">GRS80 TM 역변환 · 현장조사 궤적 · 기록은 이 브라우저에만</p>
     </section>
 
   </div>
@@ -1153,6 +1440,13 @@
                 <button type="button" class="btn" id="newFolderCancel">취소</button>
               </div>
             </div>
+            <div class="stLabel">점검 상태 <em>선택</em></div>
+            <div class="stPick" id="inStatusPick" role="group" aria-label="점검 상태">
+              <button type="button" class="stOpt on" data-st="">선택 안 함</button>
+              <button type="button" class="stOpt st-normal" data-st="normal">정상</button>
+              <button type="button" class="stOpt st-check" data-st="check">점검필요</button>
+              <button type="button" class="stOpt st-done" data-st="done">조치완료</button>
+            </div>
           </div>
         </div>
 
@@ -1161,8 +1455,8 @@
           <div class="photoBlock">
             <div class="photoHead">
               <svg class="ic s"><use href="#i-camera"/></svg>
-              <span class="lbl">사진 <em>· 최대 3장, 자동 압축</em></span>
-              <span class="photoCount" id="addPhotoCount">0/3</span>
+              <span class="lbl">사진 <em>· 최대 10장, 자동 압축</em></span>
+              <span class="photoCount" id="addPhotoCount">0/10</span>
             </div>
             <div class="photoRow" id="addPhotoRow"></div>
             <label class="photoPick" id="addPhotoPick">
@@ -1185,6 +1479,86 @@
         <p class="warn hidden" id="warn"></p>
         <div class="regFootSpace"></div>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 현장조사 (GPS 궤적 기록 시트) ============ -->
+<div class="sheetWrap regWrap hidden" id="surveyCard" role="dialog" aria-modal="true" aria-labelledby="surveyTitle">
+  <div class="sheetBackdrop" id="surveyBackdrop"></div>
+  <div class="sheet regSheet">
+    <div class="regHead">
+      <div class="regHeadTxt">
+        <span class="regTag svTag">현장조사</span>
+        <strong id="surveyTitle">GPS 조사 궤적 기록</strong>
+      </div>
+      <span class="regState" id="surveyStateTag">대기</span>
+      <span class="wakePill hidden" id="svWakePill"><svg class="ic"><use href="#i-gps"/></svg>화면 유지</span>
+      <button type="button" class="ibtn round" id="surveyClose" aria-label="현장조사 닫기">
+        <svg class="ic"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="regBody">
+
+      <div class="svGps" id="svGps">
+        <span class="svIco"><svg class="ic"><use href="#i-gps"/></svg></span>
+        <div class="svGpsTxt">
+          <b id="svGpsTitle">GPS 꺼짐</b>
+          <span id="svGpsSub">시작을 누르면 현재 위치부터 기록합니다.</span>
+        </div>
+        <button type="button" class="btn sm" id="svGpsBtn">위치 켜기</button>
+      </div>
+
+      <div class="svMeter">
+        <div><b id="svDist">0 m</b><span>연장</span></div>
+        <div><b id="svTime">00:00:00</b><span>경과 시간</span></div>
+        <div><b id="svPts">0</b><span>기록 점</span></div>
+      </div>
+
+      <div class="svCanvas">
+        <svg id="svSvg" viewBox="0 0 320 150" aria-label="조사 궤적 미리보기"></svg>
+        <div class="mapBox hidden" id="svMapBox"><div class="osmMap" id="svMap" aria-label="조사 궤적 지도"></div></div>
+        <div class="trackHint" id="svHint">기록을 시작하면<br>지나온 길이 여기에 그려집니다.</div>
+      </div>
+      <p class="mapNote hidden" id="svMapNote">
+        <svg class="ic"><use href="#i-map"/></svg>지도 타일을 불러오지 못해 간이 궤적으로 표시합니다.
+      </p>
+
+      <div class="svActs">
+        <button type="button" class="btn go" id="svStartBtn">현장조사 시작</button>
+        <button type="button" class="btn violet hidden" id="svPhotoBtn">
+          <svg class="ic s"><use href="#i-camera"/></svg><span>사진 찍기</span>
+        </button>
+      </div>
+      <input type="file" id="svPhotoInput" accept="image/*" capture="environment" class="hidden" aria-label="현장 사진 찍기">
+
+      <div class="svPhotoRow" id="svPhotoRow"></div>
+
+      <div class="svSave hidden" id="svSaveBox">
+        <div class="svSaveHead"><svg class="ic"><use href="#i-note"/></svg>조사 기록 저장</div>
+        <div class="nameRow">
+          <label class="inputWrap" for="svName">
+            <svg class="ic s"><use href="#i-tag"/></svg>
+            <input id="svName" type="text" placeholder="조사 이름 (예: 안동 1공구 현장조사)" enterkeyhint="next" aria-label="조사 이름">
+          </label>
+          <label class="inputWrap" for="svMemo">
+            <svg class="ic s"><use href="#i-note"/></svg>
+            <input id="svMemo" type="text" placeholder="메모 (선택)" enterkeyhint="done" aria-label="조사 메모">
+          </label>
+          <label class="iw" for="svFolder">
+            <svg class="ic s"><use href="#i-folder"/></svg>
+            <select id="svFolder" aria-label="폴더"></select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:9px">
+          <button type="button" class="btn primary" id="svSaveBtn">
+            <svg class="ic s"><use href="#i-check"/></svg><span>조사 기록 저장</span>
+          </button>
+          <button type="button" class="btn" id="svDiscardBtn">버리기</button>
+        </div>
+      </div>
+
+      <div class="regFootSpace"></div>
     </div>
   </div>
 </div>
@@ -1250,11 +1624,19 @@
       </div>
       <div class="hRow">
         <span class="hic"><svg class="ic s"><use href="#i-camera"/></svg></span>
-        <div class="hb"><b>사진</b><span>시설물당 3장까지. 자동으로 줄여(긴 변 800px) 저장합니다.</span></div>
+        <div class="hb"><b>사진</b><span>시설물당 10장까지. 자동으로 줄여(긴 변 800px) 저장합니다.</span></div>
       </div>
       <div class="hRow">
         <span class="hic"><svg class="ic s"><use href="#i-folder"/></svg></span>
         <div class="hb"><b>폴더</b><span>현장별로 묶고 접어 둘 수 있습니다. 설정 탭에서 관리합니다.</span></div>
+      </div>
+      <div class="hRow">
+        <span class="hic"><svg class="ic s"><use href="#i-route"/></svg></span>
+        <div class="hb"><b>현장조사</b><span>홈의 보라색 <b>현장조사</b>를 누르면 이동 경로·거리·시간이 기록됩니다. 걷는 동안 사진을 넣으면 그 자리가 지도에 표시되고, 끝나면 GPX·GRS80 CSV로 내보낼 수 있습니다.</span></div>
+      </div>
+      <div class="hRow">
+        <span class="hic"><svg class="ic s"><use href="#i-check-circle"/></svg></span>
+        <div class="hb"><b>점검 상태</b><span>시설마다 정상·점검필요·조치완료를 달아 두고, 시설 탭의 상태 칩으로 한 번에 걸러 볼 수 있습니다.</span></div>
       </div>
       <div class="hRow">
         <span class="hic"><svg class="ic s"><use href="#i-download"/></svg></span>
@@ -1364,6 +1746,28 @@
       + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D5 / 120) / cosp;
 
     return { lat: deg(lat), lon: deg(lon) };
+  }
+
+  /* 위·경도 → GRS80 TM 동거(E)/북거(N) — Snyder 정변환 (A^6 항까지) */
+  function tmForward(lat, lon, crs) {
+    var p = ellParams(GRS80);
+    var e2 = p.e2, ep2 = p.ep2;
+    var phi = rad(lat), lam = rad(lon - crs.lon0);
+    var sinp = Math.sin(phi), cosp = Math.cos(phi), tanp = Math.tan(phi);
+    var N1 = p.a / Math.sqrt(1 - e2 * sinp * sinp);
+    var T1 = tanp * tanp;
+    var C1 = ep2 * cosp * cosp;
+    var A = cosp * lam;
+    var A2 = A * A, A3 = A2 * A, A4 = A3 * A, A5 = A4 * A, A6 = A5 * A;
+    var M = meridianArc(phi, p);
+    var M0 = meridianArc(rad(crs.lat0), p);
+
+    var E = crs.FE + crs.k0 * N1 * (A + (1 - T1 + C1) * A3 / 6 +
+      (5 - 18 * T1 + T1 * T1 + 72 * C1 - 58 * ep2) * A5 / 120);
+    var N = crs.FN + crs.k0 * (M - M0 + N1 * tanp * (
+      A2 / 2 + (5 - T1 + 9 * C1 + 4 * C1 * C1) * A4 / 24 +
+      (61 - 58 * T1 + T1 * T1 + 600 * C1 - 330 * ep2) * A6 / 720));
+    return { E: E, N: N };
   }
 
   /* ===================================================================
@@ -1538,6 +1942,7 @@
   }
 
   var QUOTA_MSG = "저장 공간이 부족해 사진을 더 넣을 수 없습니다. 백업 저장으로 파일을 남긴 뒤 사진이 많은 시설을 정리해 주세요.";
+  var QUOTA_FULL_MSG = "저장 공간이 부족해 저장하지 못했습니다. 백업 저장으로 파일을 남긴 뒤 사진이 많은 시설을 정리해 주세요.";
 
   function writeLS(key, val) {
     lastWriteQuota = false;
@@ -1579,6 +1984,42 @@
       toast(lastWriteQuota ? QUOTA_MSG : "이 브라우저에 저장하지 못했습니다. 저장 공간을 확인해 주세요.", 4200);
     }
     return ok;
+  }
+
+  /* 사진을 담아 저장한다. 사진을 다 넣어도 공간이 모자라면 한 장씩 줄여 가며
+     실제로 담기는 장수를 찾는다(사진 10장은 5MB 한도에 가까울 수 있다).
+     list 에 이미 rec 이 들어 있는 상태로 부른다.
+     반환: 저장된 사진 장수. 저장 자체가 안 되면 -1. */
+  function saveFacilitiesWithPhotos(list, rec, photos) {
+    var ph = photos ? photos.slice() : [];
+    var keep = function (n) {
+      if (n > 0) rec.photos = ph.slice(0, n);
+      else delete rec.photos;
+      return saveFacilities(list, { quiet: true });
+    };
+    if (keep(ph.length)) return ph.length;
+    if (!lastWriteQuota || !ph.length) return -1;
+    /* 사진을 다 뺀 상태로도 저장되지 않는다면 사진 탓이 아니다 */
+    if (!keep(0)) return -1;
+    var lo = 0, hi = ph.length, mid;
+    while (hi - lo > 1) {
+      mid = Math.floor((lo + hi) / 2);
+      if (keep(mid)) lo = mid;
+      else {
+        if (!lastWriteQuota) break;
+        hi = mid;
+      }
+    }
+    if (lo > 0) keep(lo);
+    return lo;
+  }
+
+  /* 사진을 덜 담았을 때의 안내 문구 */
+  function photoDropMsg(kept) {
+    if (kept > 0) {
+      return "저장 공간이 부족해 사진 " + kept + "장만 저장했습니다. 백업을 남긴 뒤 사진이 많은 시설을 정리해 주세요.";
+    }
+    return "저장 공간이 부족해 사진 없이 저장했습니다. 백업을 남긴 뒤 사진을 정리하고 수정에서 다시 넣어 주세요.";
   }
 
   /* ---------- 폴더(현장) 저장소 ---------- */
@@ -1646,7 +2087,7 @@
      3-2. 시설 사진 — 폰 사진을 canvas로 줄여서 저장
      =================================================================== */
 
-  var PHOTO_MAX = 3;          /* 시설당 최대 장수 */
+  var PHOTO_MAX = 10;         /* 시설당 최대 장수 */
   var PHOTO_EDGE = 800;       /* 긴 변 최대 길이(px) */
   var PHOTO_Q = 0.72;         /* JPEG 품질 */
 
@@ -1763,18 +2204,28 @@
   }
 
   /* ---------- 사진 크게 보기 ---------- */
-  var lb = { photos: [], i: 0 };
+  var lb = { photos: [], i: 0, kind: "", fid: null };
 
-  function openLightbox(arr, idx) {
+  function openLightboxNow(arr, idx, meta) {
     var list = [];
     for (var i = 0; i < (arr ? arr.length : 0); i++) if (typeof arr[i] === "string") list.push(arr[i]);
-    if (!list.length) return;
+    if (!list.length) return false;
     lb.photos = list;
     lb.i = Math.max(0, Math.min(idx || 0, list.length - 1));
+    lb.kind = (meta && meta.kind) || "";
+    lb.fid = (meta && meta.fid) || null;
     paintLightbox();
     var wrap = $("lbWrap");
     if (wrap) wrap.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+    refreshBodyScroll();
+    return true;
+  }
+
+  /* 사진을 눌러 열 때 — 뒤로가기로 닫히도록 기록을 하나 남긴다 */
+  function openLightbox(arr, idx, meta) {
+    if (navOpenWrap("lightbox")) return;
+    if (!openLightboxNow(arr, idx, meta)) return;
+    navPush({ lbKind: lb.kind, lbIdx: lb.i, lbFid: lb.fid });
   }
 
   function paintLightbox() {
@@ -1792,13 +2243,19 @@
     paintLightbox();
   }
 
-  function closeLightbox() {
+  function closeLightboxNow() {
     var wrap = $("lbWrap");
     if (!wrap || wrap.classList.contains("hidden")) return;
     wrap.classList.add("hidden");
     var img = $("lbImg");
     if (img) img.removeAttribute("src");
-    document.body.style.overflow = "";
+    refreshBodyScroll();
+  }
+
+  function closeLightbox() {
+    if (!navOpenWrap("lightbox")) return;
+    closeLightboxNow();
+    navPop("lightbox");
   }
 
   /* ---------- 새 시설 추가 폼의 사진 ---------- */
@@ -1810,7 +2267,7 @@
     row.innerHTML = "";
     renderThumbs(row, addPhotos, {
       onRemove: function (i) { addPhotos.splice(i, 1); refreshAddPhotos(); },
-      onOpen: function (i) { openLightbox(addPhotos, i); }
+      onOpen: function (i) { openLightbox(addPhotos, i, { kind: "add" }); }
     });
     if (cnt) cnt.textContent = addPhotos.length + "/" + PHOTO_MAX;
     if (pick) pick.classList.toggle("hidden", addPhotos.length >= PHOTO_MAX);
@@ -1819,6 +2276,1194 @@
   function clearAddPhotos() {
     addPhotos = [];
     refreshAddPhotos();
+  }
+
+  /* ===================================================================
+     3-3. 현장조사 — GPS 궤적 · 이동 경로 · 사진 위치 기록
+        - watchPosition 으로 받는 위치를 3m 이상 움직였을 때만 점으로 쌓는다
+        - 지나온 길은 지도 탭과 시트 안에 SVG 로 그린다(외부 지도 없이)
+        - 저장된 조사는 grs80.surveys.v1 에 남고 백업 JSON 에도 들어간다
+     =================================================================== */
+
+  var KEY_V = "grs80.surveys.v1";
+  var SURVEY_MIN_MOVE = 3;        /* 3m 미만 흔들림은 기록하지 않는다 */
+  var SURVEY_MAX_POINTS = 6000;   /* 기록 점 상한 (저장 공간 보호) */
+
+  var memSurveys = [];
+  var survey = null;              /* 지금 기록 중이거나 방금 기록한 조사 */
+
+  function surveyBlank() {
+    return { active: false, startedAt: 0, endedAt: 0, points: [], photos: [], name: "", memo: "", folderId: "" };
+  }
+
+  function surveyPhotosOf(s) {
+    var out = [];
+    if (!s || !Array.isArray(s.photos)) return out;
+    for (var i = 0; i < s.photos.length; i++) {
+      var p = s.photos[i];
+      if (p && typeof p.src === "string" && /^data:image\//.test(p.src)) {
+        out.push({
+          src: p.src,
+          lat: isFinite(p.lat) ? +p.lat : null,
+          lon: isFinite(p.lon) ? +p.lon : null,
+          t: p.t || 0, memo: p.memo || ""
+        });
+      }
+    }
+    return out;
+  }
+
+  function loadSurveys() {
+    var raw = readLS(KEY_V);
+    if (raw === null) return memSurveys.slice();
+    try {
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var s = arr[i];
+        if (!s || !Array.isArray(s.points)) continue;
+        var pts = [];
+        for (var j = 0; j < s.points.length; j++) {
+          var p = s.points[j];
+          if (p && isFinite(p.lat) && isFinite(p.lon)) pts.push({ lat: +p.lat, lon: +p.lon, t: p.t || 0 });
+        }
+        if (!pts.length) continue;
+        out.push({
+          id: s.id || newId("s"), name: s.name || "현장조사", memo: s.memo || "",
+          folderId: s.folderId || null,
+          startedAt: s.startedAt || (pts[0].t || Date.now()),
+          endedAt: s.endedAt || 0,
+          points: pts, photos: surveyPhotosOf(s)
+        });
+      }
+      return out;
+    } catch (e) { return []; }
+  }
+
+  function saveSurveys(arr, opt) {
+    memSurveys = arr;
+    var ok = writeLS(KEY_V, JSON.stringify(arr));
+    if (!ok && !(opt && opt.quiet)) {
+      toast(lastWriteQuota ? QUOTA_MSG : "이 브라우저에 저장하지 못했습니다. 저장 공간을 확인해 주세요.", 4200);
+    }
+    return ok;
+  }
+
+  /* 조사 한 건을 저장한다. 사진이 많아 공간이 모자라면 사진 수를 줄여 가며 담는다.
+     반환: 실제로 담긴 사진 장수 (-1 이면 저장 실패) */
+  function saveSurveyRecord(rec, photos) {
+    var ph = photos ? photos.slice() : [];
+    var base = loadSurveys().filter(function (x) { return x.id !== rec.id; });
+    var attempt = function (n) {
+      var item = {
+        id: rec.id, name: rec.name, memo: rec.memo || "", folderId: rec.folderId || null,
+        startedAt: rec.startedAt, endedAt: rec.endedAt,
+        points: rec.points.map(function (p) { return { lat: p.lat, lon: p.lon, t: p.t }; }),
+        photos: ph.slice(0, n).map(function (p) {
+          return { src: p.src, lat: p.lat, lon: p.lon, t: p.t, memo: p.memo || "" };
+        })
+      };
+      return saveSurveys(base.concat([item]), { quiet: true });
+    };
+    if (attempt(ph.length)) return ph.length;
+    if (!lastWriteQuota) return -1;
+    var lo = 0, hi = ph.length, mid;      /* 0장도 안 되면 공간이 아닌 다른 문제 */
+    if (!attempt(0)) {
+      if (lastWriteQuota) return -1;
+      return -1;
+    }
+    while (hi - lo > 1) {
+      mid = Math.floor((lo + hi) / 2);
+      if (attempt(mid)) lo = mid;
+      else { if (!lastWriteQuota) break; hi = mid; }
+    }
+    attempt(lo);
+    return lo;
+  }
+
+  function findSurvey(id) {
+    if (!id) return null;
+    var list = loadSurveys();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function surveyDistance(pts) {
+    var d = 0;
+    for (var i = 1; i < (pts ? pts.length : 0); i++) {
+      d += distanceM(pts[i - 1].lat, pts[i - 1].lon, pts[i].lat, pts[i].lon);
+    }
+    return d;
+  }
+
+  function surveyDuration(d) {
+    if (!d || !d.startedAt) return 0;
+    if (d.active) return Date.now() - d.startedAt;
+    return Math.max(0, (d.endedAt || Date.now()) - d.startedAt);
+  }
+
+  function surveyStats(d) {
+    return {
+      dist: surveyDistance(d ? d.points : null),
+      dur: surveyDuration(d),
+      pts: (d && d.points) ? d.points.length : 0,
+      photos: (d && d.photos) ? d.photos.length : 0
+    };
+  }
+
+  function fmtDur(ms) {
+    var s = Math.max(0, Math.round((ms || 0) / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+
+  function fmtWhen(t) {
+    var d = new Date(t || Date.now());
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " +
+      ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+
+  function fmtHM(t) {
+    var d = new Date(t || Date.now());
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+
+  /* ---------- SVG 그리기 (외부 지도 없이 궤적만) ---------- */
+  function svgEl(name, attrs) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", name);
+    if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  /* 궤적을 화면 좌표로 그린다.
+     opt = { w, h, pad, onPhoto(i), onPoint? } */
+  function drawTrack(svg, pts, photos, opt) {
+    opt = opt || {};
+    var W = opt.w || 320, H = opt.h || 172, P = opt.pad || 18;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    if (!pts || !pts.length) return false;
+
+    var lat0 = pts[0].lat, lon0 = pts[0].lon;
+    var kx = Math.cos(lat0 * Math.PI / 180) || 1;   /* 경도는 위도에 따라 좁아진다 */
+    var minX = 0, maxX = 0, minY = 0, maxY = 0;
+    var usexy = function (la, lo) {
+      var x = (lo - lon0) * kx, y = -(la - lat0);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    };
+    pts.forEach(function (p) { usexy(p.lat, p.lon); });
+    var phs = photos || [];
+    phs.forEach(function (p) { if (p.lat !== null && p.lon !== null && isFinite(p.lat) && isFinite(p.lon)) usexy(p.lat, p.lon); });
+
+    /* 점이 하나거나 길이가 아주 짧아도 화면 가운데에 보이게 최소 범위를 준다 */
+    var spanX = Math.max(maxX - minX, 0.00008), spanY = Math.max(maxY - minY, 0.00008);
+    var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    var s = Math.min((W - P * 2) / spanX, (H - P * 2) / spanY);
+    if (!isFinite(s) || s <= 0) s = 1;
+    var toXY = function (la, lo) {
+      return [W / 2 + ((lo - lon0) * kx - cx) * s, H / 2 + (-(la - lat0) - cy) * s];
+    };
+
+    /* 눈금 */
+    var g = svgEl("g", { stroke: "#e3ecf7", "stroke-width": "1" });
+    for (var gx = 26; gx < W; gx += 26) g.appendChild(svgEl("line", { x1: gx, y1: 0, x2: gx, y2: H }));
+    for (var gy = 26; gy < H; gy += 26) g.appendChild(svgEl("line", { x1: 0, y1: gy, x2: W, y2: gy }));
+    svg.appendChild(g);
+
+    /* 지나온 길 */
+    var d = "";
+    for (var i = 0; i < pts.length; i++) {
+      var xy = toXY(pts[i].lat, pts[i].lon);
+      d += (i ? " L" : "M") + xy[0].toFixed(1) + " " + xy[1].toFixed(1);
+    }
+    svg.appendChild(svgEl("path", {
+      d: d, fill: "none", stroke: "#ffffff", "stroke-width": "8",
+      "stroke-linecap": "round", "stroke-linejoin": "round", opacity: ".95"
+    }));
+    svg.appendChild(svgEl("path", {
+      d: d, fill: "none", stroke: "#1f7aeb", "stroke-width": "4",
+      "stroke-linecap": "round", "stroke-linejoin": "round"
+    }));
+
+    /* 출발 · 도착 */
+    var p0 = toXY(pts[0].lat, pts[0].lon);
+    svg.appendChild(svgEl("circle", { cx: p0[0], cy: p0[1], r: 6.5, fill: "#0a9a52", stroke: "#fff", "stroke-width": 3 }));
+    if (pts.length > 1) {
+      var pn = toXY(pts[pts.length - 1].lat, pts[pts.length - 1].lon);
+      svg.appendChild(svgEl("circle", { cx: pn[0], cy: pn[1], r: 6.5, fill: "#f43b3b", stroke: "#fff", "stroke-width": 3 }));
+    }
+
+    /* 사진 위치 핀 */
+    var pin = svgEl("g", { "class": "svPins" });
+    phs.forEach(function (p, idx) {
+      if (p.lat === null || p.lon === null || !isFinite(p.lat) || !isFinite(p.lon)) return;
+      var xy = toXY(p.lat, p.lon);
+      var grp = svgEl("g", { "data-pi": idx, style: "cursor:pointer" });
+      grp.appendChild(svgEl("circle", { cx: xy[0], cy: xy[1], r: 9.5, fill: "#ffffff" }));
+      grp.appendChild(svgEl("circle", { cx: xy[0], cy: xy[1], r: 7.5, fill: "#6a25c8" }));
+      grp.appendChild(svgEl("circle", { cx: xy[0], cy: xy[1], r: 2.6, fill: "#ffffff" }));
+      if (opt.onPhoto) {
+        grp.addEventListener("click", function (ev) { ev.stopPropagation(); opt.onPhoto(idx); });
+      }
+      pin.appendChild(grp);
+    });
+    svg.appendChild(pin);
+
+    /* 축척 막대 */
+    var mpp = 111320 / s;                    /* 1px 당 미터 */
+    var steps = [5, 10, 20, 50, 100, 200, 500, 1000, 2000];
+    var want = 0;
+    for (var si = 0; si < steps.length; si++) if (steps[si] / mpp <= W * 0.36) want = steps[si];
+    if (want > 0) {
+      var len = want / mpp;
+      var y0 = H - 12, x0 = 12;
+      svg.appendChild(svgEl("rect", { x: x0 - 2, y: y0 - 11, width: len + 46, height: 16, rx: 4, fill: "#ffffff", opacity: ".82" }));
+      svg.appendChild(svgEl("line", { x1: x0, y1: y0, x2: x0 + len, y2: y0, stroke: "#5c6c7e", "stroke-width": "2.4", "stroke-linecap": "round" }));
+      var tx = svgEl("text", { x: x0 + len + 5, y: y0 + 4, "font-size": "10", "font-weight": "800", fill: "#5c6c7e" });
+      tx.textContent = want >= 1000 ? (want / 1000) + " km" : want + " m";
+      svg.appendChild(tx);
+    }
+    return true;
+  }
+
+  /* ===================================================================
+     2-4. OpenStreetMap 배경 지도 (Leaflet) — 현장조사 시트 · 지도 탭
+     · 위의 SVG 간이 궤적은 그대로 두고, 지도가 준비되면 그 위에 겹쳐 보여 준다.
+     · 오프라인(CDN 실패)이나 타일 실패 때에는 SVG만 남겨 빈 상자가 생기지 않는다.
+     =================================================================== */
+  var OSM_TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> 기여자';
+  var OSM_CDN = ["https://unpkg.com/leaflet@1.9.4/dist/", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/"];
+  var OSM_RETRY_MS = 120000;          /* 타일 실패 뒤 다시 시도하기까지 */
+  var OSM_TILE_WAIT = 6500;           /* 첫 타일을 기다리는 시간 */
+  var OSM_PIN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6h3.1L8 6.4h8l1.9 2.2H21v10H3z"/><circle cx="12" cy="13.4" r="3.3"/></svg>';
+
+  var OSM_CONF = {
+    sv:    { box: "svMapBox",    el: "svMap",    svg: "svSvg",    note: "svMapNote",    hint: "svHint" },
+    track: { box: "trackMapBox", el: "trackMap", svg: "trackSvg", note: "trackMapNote", hint: "trackHint" }
+  };
+  var osm = { st: "idle", p: null, deadAt: 0, maps: {} };
+
+  function osmRec(key) {
+    var r = osm.maps[key];
+    if (!r) {
+      r = osm.maps[key] = {
+        map: null, layer: null, grp: null, sig: "", ok: 0, fail: 0,
+        failed: false, timer: 0, sizeT: 0, await: false, bounds: null, fit: true
+      };
+    }
+    return r;
+  }
+
+  function osmEls(key) {
+    var c = OSM_CONF[key];
+    return { box: $(c.box), el: $(c.el), svg: $(c.svg), note: $(c.note), hint: $(c.hint) };
+  }
+
+  /* ---------- Leaflet 불러오기 (CDN → 실패하면 SVG) ---------- */
+  function osmLoadCss(href, ms) {
+    return new Promise(function (res) {
+      var l = document.createElement("link"), done = false;
+      l.rel = "stylesheet"; l.href = href;
+      var t = setTimeout(function () { if (done) return; done = true; res(false); }, ms);
+      l.onload = function () { if (done) return; done = true; clearTimeout(t); res(true); };
+      l.onerror = function () {
+        if (done) return; done = true; clearTimeout(t);
+        try { l.parentNode.removeChild(l); } catch (e) {}
+        res(false);
+      };
+      document.head.appendChild(l);
+    });
+  }
+
+  function osmLoadJs(src, ms) {
+    return new Promise(function (res) {
+      var s = document.createElement("script"), done = false;
+      s.src = src; s.async = true;
+      var t = setTimeout(function () { if (done) return; done = true; res(false); }, ms);
+      s.onload = function () { if (done) return; done = true; clearTimeout(t); res(true); };
+      s.onerror = function () {
+        if (done) return; done = true; clearTimeout(t);
+        try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        res(false);
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function osmEnsureLeaflet() {
+    if (window.L) { osm.st = "ready"; return Promise.resolve(true); }
+    if (osm.st === "failed") return Promise.resolve(false);
+    if (osm.p) return osm.p;
+    osm.st = "loading";
+    var i = 0;
+    function next() {
+      if (window.L) { osm.st = "ready"; return Promise.resolve(true); }
+      if (i >= OSM_CDN.length) { osm.st = "failed"; return Promise.resolve(false); }
+      var base = OSM_CDN[i++];
+      return osmLoadCss(base + "leaflet.css", 6500).then(function (cssOk) {
+        if (!cssOk) return next();
+        return osmLoadJs(base + "leaflet.js", 7000).then(function (ok) {
+          if (ok && window.L) { osm.st = "ready"; return true; }
+          return next();
+        });
+      });
+    }
+    osm.p = next().then(function (ok) {
+      if (!ok) osm.st = "failed";
+      return !!ok;
+    });
+    return osm.p;
+  }
+
+  /* ---------- 지도가 안 될 때: SVG 간이 궤적 ---------- */
+  function osmFallback(key, note) {
+    var e = osmEls(key);
+    if (e.box) e.box.classList.add("hidden");
+    if (e.svg) e.svg.style.visibility = "";
+    if (e.note) e.note.classList.toggle("hidden", !note);
+  }
+
+  function osmFail(key) {
+    var rec = osm.maps[key];
+    if (!rec || rec.failed) return;
+    rec.failed = true;
+    osm.deadAt = Date.now();
+    clearTimeout(rec.timer);
+    try { if (rec.map) rec.map.remove(); } catch (e) {}
+    rec.map = null; rec.layer = null; rec.grp = null; rec.sig = ""; rec.fit = true;
+    osmFallback(key, true);
+    /* 지도 자리를 SVG로 곷바로 다시 메운다 */
+    if (key === "sv") renderSurveyPreview();
+    else paintTrackSvg();
+  }
+
+  function osmBuild(key) {
+    var e = osmEls(key), rec = osmRec(key);
+    if (rec.map) return rec.map;
+    if (!e.el || !window.L) return null;
+    try {
+      var map = L.map(e.el, {
+        zoomControl: true, attributionControl: true,
+        minZoom: 3, maxZoom: 19, zoomSnap: 0.5, fadeAnimation: false
+      });
+      map.setView([36.5, 127.8], 7);
+      rec.ok = 0; rec.fail = 0;
+      var layer = L.tileLayer(OSM_TILE, {
+        minZoom: 3, maxZoom: 19, attribution: OSM_ATTR, crossOrigin: true,
+        updateWhenIdle: true, keepBuffer: 2
+      });
+      layer.on("tileload", function () { rec.ok++; });
+      layer.on("tileerror", function () {
+        rec.fail++;
+        if (!rec.ok && rec.fail >= 3) osmFail(key);
+      });
+      layer.addTo(map);
+      /* 저작권 표시의 링크는 새 탭으로 — 지도 모서리를 잘못 건드려도 현장 기록 화면을 벗어나지 않는다 */
+      try { map.attributionControl.setPrefix("Leaflet"); } catch (e1) {}
+      L.control.scale({ imperial: false, position: "bottomleft", maxWidth: 104 }).addTo(map);
+      rec.map = map;
+      rec.layer = layer;
+      rec.grp = L.layerGroup().addTo(map);
+      osmAttrLinks(e.el);
+      clearTimeout(rec.timer);
+      rec.timer = setTimeout(function () {
+        if (rec.map && !rec.failed && rec.ok === 0) osmFail(key);
+      }, OSM_TILE_WAIT);
+    } catch (err) {
+      rec.failed = true;
+      osm.deadAt = Date.now();
+      try { if (rec.map) rec.map.remove(); } catch (e2) {}
+      rec.map = null; rec.grp = null;
+      return null;
+    }
+    return rec.map;
+  }
+
+  function osmAttrLinks(el) {
+    if (!el) return;
+    var links = el.querySelectorAll(".leaflet-control-attribution a");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("target") !== "_blank") {
+        links[i].setAttribute("target", "_blank");
+        links[i].setAttribute("rel", "noopener noreferrer");
+      }
+    }
+  }
+
+  function osmFitSoon(key, bounds, ms) {
+    var rec = osmRec(key);
+    clearTimeout(rec.sizeT);
+    rec.sizeT = setTimeout(function () {
+      var e = osmEls(key);
+      if (!rec.map || !e.box || e.box.classList.contains("hidden")) return;
+      try { rec.map.invalidateSize(); } catch (err) {}
+      try {
+        if (rec.fit || !rec.map.getBounds().contains(bounds)) {
+          rec.map.fitBounds(bounds, { padding: [22, 22], maxZoom: 18, animate: false });
+          rec.fit = false;
+        }
+      } catch (err2) {}
+    }, ms || 60);
+  }
+
+  /* 궤적·사진 핀을 지도에 올리고 보여 준다 */
+  function osmPaint(key) {
+    var e = osmEls(key), rec = osmRec(key);
+    if (!e.box || !e.el) return;
+    var tgt = (key === "sv")
+      ? ((survey && survey.points && survey.points.length) ? { d: survey } : null)
+      : trackTarget();
+    var d = tgt && tgt.d;
+    if (!d || !d.points || !d.points.length) {
+      if (rec.grp) rec.grp.clearLayers();
+      rec.sig = ""; rec.fit = true;
+      osmFallback(key, false);
+      return;
+    }
+    if (rec.failed) { osmFallback(key, true); return; }
+    if (osm.deadAt && Date.now() - osm.deadAt < OSM_RETRY_MS) { osmFallback(key, true); return; }
+    if (!window.L) {
+      if (osm.st === "failed") { osmFallback(key, true); return; }
+      osmFallback(key, false);
+      if (rec.await) return;
+      rec.await = true;
+      osmEnsureLeaflet().then(function (ok) {
+        rec.await = false;
+        if (ok) osmPaint(key);
+      });
+      return;
+    }
+    var map = osmBuild(key);
+    if (!map) { osmFallback(key, false); return; }
+
+    var pts = d.points, phs = d.photos || [];
+    var latlngs = [], i;
+    for (i = 0; i < pts.length; i++) {
+      if (pts[i] && isFinite(pts[i].lat) && isFinite(pts[i].lon)) latlngs.push([+pts[i].lat, +pts[i].lon]);
+    }
+    if (!latlngs.length) {
+      rec.grp.clearLayers(); rec.sig = ""; rec.fit = true;
+      osmFallback(key, false);
+      return;
+    }
+    var pll = [], pidx = [];
+    for (i = 0; i < phs.length; i++) {
+      var p = phs[i];
+      if (p && p.lat !== null && p.lon !== null && isFinite(p.lat) && isFinite(p.lon)) {
+        pll.push([+p.lat, +p.lon]); pidx.push(i);
+      }
+    }
+
+    var sig = [d.id || "live", latlngs.length,
+      latlngs[0][0].toFixed(6), latlngs[0][1].toFixed(6),
+      latlngs[latlngs.length - 1][0].toFixed(6), latlngs[latlngs.length - 1][1].toFixed(6),
+      pll.length, pll.length ? (pll[0][0].toFixed(6) + "," + pll[0][1].toFixed(6)) : "",
+      pll.length ? (pll[pll.length - 1][0].toFixed(6) + "," + pll[pll.length - 1][1].toFixed(6)) : ""
+    ].join("|");
+
+    if (sig !== rec.sig) {
+      rec.sig = sig;
+      rec.grp.clearLayers();
+      var lineOpt = { lineCap: "round", lineJoin: "round", interactive: false };
+      if (latlngs.length > 1) {
+        lineOpt.color = "#ffffff"; lineOpt.weight = 8; lineOpt.opacity = 0.9;
+        L.polyline(latlngs, lineOpt).addTo(rec.grp);
+        L.polyline(latlngs, { color: "#2563eb", weight: 4, opacity: 1, lineCap: "round", lineJoin: "round", interactive: false }).addTo(rec.grp);
+      }
+      L.circleMarker(latlngs[0], {
+        radius: 7, color: "#ffffff", weight: 3, fillColor: "#0a9a52", fillOpacity: 1, interactive: false
+      }).addTo(rec.grp);
+      if (latlngs.length > 1) {
+        L.circleMarker(latlngs[latlngs.length - 1], {
+          radius: 7, color: "#ffffff", weight: 3, fillColor: "#e5323b", fillOpacity: 1, interactive: false
+        }).addTo(rec.grp);
+      }
+      for (i = 0; i < pll.length; i++) {
+        (function (idx, ll) {
+          var mk = L.marker(ll, {
+            icon: L.divIcon({ className: "osmPin", html: OSM_PIN_SVG, iconSize: [26, 26], iconAnchor: [13, 13] }),
+            title: "현장 사진 " + (idx + 1), riseOnHover: true, keyboard: false
+          });
+          mk.on("click", function () {
+            openLightbox(surveyPhotosSrc(phs), idx, { kind: "sv", fid: d.id || "__live" });
+          });
+          mk.addTo(rec.grp);
+        })(pidx[i], pll[i]);
+      }
+      var bounds = L.latLngBounds(latlngs);
+      for (i = 0; i < pll.length; i++) bounds.extend(pll[i]);
+      rec.bounds = bounds;
+      rec.fit = true;
+    }
+
+    var wasHidden = e.box.classList.contains("hidden");
+    e.box.classList.remove("hidden");
+    if (e.svg) e.svg.style.visibility = "hidden";
+    if (e.note) e.note.classList.add("hidden");
+    if (e.hint) e.hint.classList.add("hidden");
+    osmAttrLinks(e.el);
+
+    if (wasHidden) {
+      try { map.invalidateSize(); } catch (err3) {}
+      osmFitSoon(key, rec.bounds, 220);
+    } else if (rec.fit) {
+      osmFitSoon(key, rec.bounds, 60);
+    }
+  }
+
+  function osmInvalidate(key) {
+    var rec = osm.maps[key];
+    if (!rec || !rec.map) return;
+    try { rec.map.invalidateSize(); } catch (e) {}
+    if (rec.bounds && rec.fit) osmFitSoon(key, rec.bounds, 80);
+  }
+
+  window.addEventListener("resize", function () {
+    Object.keys(OSM_CONF).forEach(function (k) {
+      var r = osm.maps[k];
+      if (r && r.map) { try { r.map.invalidateSize(); } catch (e) {} }
+    });
+  });
+
+  /* ---------- 시트(현장조사) 그리기 ---------- */
+  function surveyElapsed() {
+    return survey ? surveyDuration(survey) : 0;
+  }
+
+  function paintSurveyMeter() {
+    if (!survey) return;
+    var st = surveyStats(survey);
+    var a = $("svDist"), b = $("svTime"), c = $("svPts");
+    if (a) a.textContent = fmtDist(st.dist);
+    if (b) b.textContent = fmtDur(st.dur);
+    if (c) c.textContent = String(st.pts);
+  }
+
+  function renderSurveyThumbs() {
+    var row = $("svPhotoRow");
+    if (!row || !survey) return;
+    row.innerHTML = "";
+    var phs = survey.photos;
+    for (var i = 0; i < phs.length; i++) {
+      (function (idx) {
+        var d = document.createElement("div");
+        d.className = "thumb";
+        var img = document.createElement("img");
+        img.src = phs[idx].src; img.alt = "현장 사진 " + (idx + 1);
+        img.setAttribute("draggable", "false");
+        img.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openLightbox(surveyPhotosSrc(phs), idx, { kind: "sv", fid: "__live" });
+        });
+        d.appendChild(img);
+        var cap = document.createElement("span");
+        cap.className = "cap";
+        cap.textContent = phs[idx].t ? fmtHM(phs[idx].t) : "";
+        d.appendChild(cap);
+        var x = document.createElement("button");
+        x.type = "button"; x.className = "x";
+        x.setAttribute("aria-label", "사진 " + (idx + 1) + " 삭제");
+        x.textContent = "✕";
+        x.addEventListener("click", function (ev) {
+          ev.stopPropagation(); ev.preventDefault();
+          survey.photos.splice(idx, 1);
+          renderSurveyThumbs(); renderSurveyPreview(); renderTrackCard();
+        });
+        d.appendChild(x);
+        row.appendChild(d);
+      })(i);
+    }
+  }
+
+  function surveyPhotosSrc(phs) {
+    var out = [];
+    for (var i = 0; i < phs.length; i++) out.push(phs[i].src);
+    return out;
+  }
+
+  function renderSurveyPreview() {
+    var svg = $("svSvg"), hint = $("svHint");
+    if (!svg || !survey) return;
+    var drew = drawTrack(svg, survey.points, survey.photos, {
+      w: 320, h: 150, pad: 14,
+      onPhoto: function (i) { openLightbox(surveyPhotosSrc(survey.photos), i, { kind: "sv", fid: "__live" }); }
+    });
+    if (hint) hint.classList.toggle("hidden", !!drew);
+    osmPaint("sv");
+  }
+
+  function paintSurveyActions() {
+    if (!survey) return;
+    var start = $("svStartBtn"), photo = $("svPhotoBtn"), box = $("svSaveBox");
+    var tag = $("surveyStateTag");
+    if (start) {
+      start.className = "btn " + (survey.active ? "stop" : "go");
+      start.textContent = survey.active ? "현장조사 종료" : (survey.points.length ? "이어서 기록" : "현장조사 시작");
+    }
+    if (photo) photo.classList.toggle("hidden", !survey.active);
+    if (box) box.classList.toggle("hidden", survey.active || !survey.points.length);
+    if (tag) tag.textContent = survey.active ? "기록 중" : (survey.points.length ? "저장 대기" : "대기");
+  }
+
+  function paintSurvey() {
+    if (!survey) return;
+    var g = state.gps;
+    var box = $("svGps");
+    if (box) box.className = "svGps" + (g.err ? " err" : (g.active && g.lat !== null ? " on" : ""));
+    var t = $("svGpsTitle"), sub = $("svGpsSub"), btn = $("svGpsBtn");
+    if (t) {
+      if (g.err) t.textContent = "위치를 켤 수 없습니다";
+      else if (g.active && g.lat !== null) t.textContent = "GPS 연결됨 ±" + Math.round(g.acc || 0) + " m";
+      else if (g.active) t.textContent = "GPS 신호를 기다리는 중…";
+      else t.textContent = "GPS 꺼짐";
+    }
+    if (sub) {
+      if (g.err) sub.textContent = g.err;
+      else if (g.active && g.lat !== null) sub.textContent = "위도 " + fmt(g.lat, 6) + " · 경도 " + fmt(g.lon, 6);
+      else if (survey.active) sub.textContent = "현재 위치를 기다리는 중입니다. 신호가 잡히는 곳에서 잠시 기다려 주세요.";
+      else sub.textContent = survey.points.length ? (survey.points.length + "개 점 기록됨 · 저장하거나 이어서 기록할 수 있습니다.") : "시작을 누르면 현재 위치부터 기록합니다.";
+    }
+    if (btn) btn.textContent = g.active ? (g.lat !== null ? "끄기" : "취소") : "위치 켜기";
+    paintSurveyMeter();
+    paintSurveyActions();
+    renderSurveyThumbs();
+    renderSurveyPreview();
+  }
+
+  /* ---------- 기록 · 종료 · 사진 ---------- */
+  function surveyAddPoint(lat, lon, t) {
+    if (!survey || !survey.active) return;
+    if (!isFinite(lat) || !isFinite(lon)) return;
+    var pts = survey.points, last = pts[pts.length - 1];
+    if (last) {
+      var d = distanceM(last.lat, last.lon, lat, lon);
+      if (d < SURVEY_MIN_MOVE) return;      /* 흔들림·중복 위치는 버린다 */
+    }
+    if (pts.length >= SURVEY_MAX_POINTS) return;
+    pts.push({ lat: +(+lat).toFixed(7), lon: +(+lon).toFixed(7), t: t || Date.now() });
+    surveyTick();
+  }
+
+  var svPaintAt = 0;
+  function surveyTick() {
+    paintSurveyMeter();
+    var now = Date.now();
+    if (now - svPaintAt < 700) return;
+    svPaintAt = now;
+    renderSurveyPreview();
+    paintTrackStats();
+    paintTrackSvg();
+    renderSurveyThumbs();
+  }
+
+  function surveyStart() {
+    if (!survey) survey = surveyBlank();
+    if (survey.active) return;
+    if (!survey.points.length) {
+      survey.startedAt = Date.now();
+      survey.endedAt = 0;
+    }
+    survey.active = true;
+    if (!state.gps.active) startGps();
+    var g = state.gps;
+    if (g.lat !== null && g.lat !== undefined) surveyAddPoint(g.lat, g.lon, g.at || Date.now());
+    if (els.svName && !els.svName.value) els.svName.value = survey.name || "";
+    wakeSync();
+    paintSurvey();
+    renderTrackCard();
+    toast("현장조사를 시작했습니다. 이동하면 지나온 길이 기록됩니다.", 2600);
+  }
+
+  function surveyStop() {
+    if (!survey || !survey.active) return;
+    survey.active = false;
+    survey.endedAt = Date.now();
+    wakeSync();
+    paintSurvey();
+    renderTrackCard();
+    if (!survey.points.length) {
+      toast("기록된 위치가 없습니다. GPS 신호를 확인해 주세요.", 3000);
+    } else {
+      toast("조사를 마쳤습니다. 이름을 넣고 저장하세요.", 2600);
+    }
+  }
+
+  function surveyTakePhoto(file) {
+    if (!survey) return;
+    compressPhoto(file).then(function (src) {
+      var g = state.gps;
+      var hasFix = g.active && g.lat !== null && g.lat !== undefined;
+      survey.photos.push({
+        src: src,
+        lat: hasFix ? g.lat : null,
+        lon: hasFix ? g.lon : null,
+        t: Date.now(), memo: ""
+      });
+      renderSurveyThumbs(); renderSurveyPreview(); renderTrackCard(); paintSurveyMeter();
+      toast(hasFix ? "사진과 그 자리 위치를 기록했습니다." : "GPS 위치가 없어 사진만 기록했습니다.", 2400);
+    }, function () {
+      toast("사진을 읽지 못했습니다. 다른 사진으로 해 보세요.");
+    });
+  }
+
+  function surveyDiscard() {
+    if (!survey || !survey.points.length) { survey = surveyBlank(); paintSurvey(); renderTrackCard(); return; }
+    if (!confirm("지금 기록한 궤적과 사진을 버립니다.\n저장하지 않은 기록은 되돌릴 수 없습니다.\n계속할까요?")) return;
+    survey = surveyBlank();
+    var n = $("svName"), m = $("svMemo");
+    if (n) n.value = ""; if (m) m.value = "";
+    wakeSync();
+    paintSurvey();
+    renderTrackCard();
+    toast("기록을 버렸습니다.");
+  }
+
+  function surveySave() {
+    if (!survey || !survey.points.length) { toast("기록된 위치가 없습니다."); return; }
+    var nm = $("svName"), mm = $("svMemo"), fd = $("svFolder");
+    var rec = {
+      id: newId("s"),
+      name: (nm && nm.value.trim()) || survey.name || ("현장조사 " + fmtWhen(survey.startedAt || Date.now())),
+      memo: (mm && mm.value.trim()) || "",
+      folderId: (fd && fd.value) || null,
+      startedAt: survey.startedAt || (survey.points[0].t || Date.now()),
+      endedAt: survey.endedAt || Date.now(),
+      points: survey.points,
+      photos: survey.photos
+    };
+    var kept = saveSurveyRecord(rec, survey.photos);
+    if (kept < 0) { toast(QUOTA_FULL_MSG, 4600); return; }
+    var dropped = kept < survey.photos.length;
+    survey = surveyBlank();
+    if (nm) nm.value = ""; if (mm) mm.value = "";
+    state.surveyView = rec.id;
+    wakeSync();
+    closeSurveyNow();
+    navReplace();
+    showTab("map");
+    renderTrackCard();
+    renderSurveyList();
+    paintSurvey();
+    toast(dropped
+      ? ("조사 기록을 저장했습니다. " + photoDropMsg(kept))
+      : ("\"" + rec.name + "\" 조사를 저장했습니다. 지도에 궤적을 표시합니다."), dropped ? 5200 : 3000);
+  }
+
+  function deleteSurvey(id) {
+    var s = findSurvey(id);
+    if (!s) return;
+    if (!confirm("\"" + s.name + "\" 조사 기록을 지웁니다.\n사진과 궤적이 함께 지워집니다. 계속할까요?")) return;
+    saveSurveys(loadSurveys().filter(function (x) { return x.id !== id; }));
+    if (state.surveyView === id) state.surveyView = null;
+    renderSurveyList();
+    renderTrackCard();
+    toast("조사 기록을 지웠습니다.");
+  }
+
+  /* ---------- 지도 탭 · 궤적 카드 ---------- */
+  function trackTarget() {
+    if (survey && (survey.active || survey.points.length)) return { d: survey, live: true };
+    if (state.surveyView) {
+      var s = findSurvey(state.surveyView);
+      if (s) return { d: s, live: false };
+      state.surveyView = null;
+    }
+    return null;
+  }
+
+  function setTrackStats(dist, dur, pts) {
+    var a = $("trackDist"), b = $("trackTime"), c = $("trackPts");
+    if (a) a.textContent = fmtDist(dist);
+    if (b) b.textContent = fmtDur(dur);
+    if (c) c.textContent = String(pts);
+  }
+
+  function paintTrackStats() {
+    var tgt = trackTarget();
+    if (!tgt) { setTrackStats(0, 0, 0); return; }
+    var st = surveyStats(tgt.d);
+    setTrackStats(st.dist, st.dur, st.pts);
+  }
+
+  function paintTrackSvg() {
+    var svg = $("trackSvg");
+    if (!svg) return;
+    var tgt = trackTarget();
+    var hint = $("trackHint");
+    if (!tgt) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (hint) hint.classList.remove("hidden");
+      osmPaint("track");
+      return;
+    }
+    var d = tgt.d;
+    var drew = drawTrack(svg, d.points, d.photos, {
+      w: 320, h: 172, pad: 20,
+      onPhoto: function (i) {
+        var arr = surveyPhotosSrc(d.photos);
+        openLightbox(arr, i, { kind: "sv", fid: d.id || "__live" });
+      }
+    });
+    if (hint) hint.classList.toggle("hidden", !!drew);
+    osmPaint("track");
+  }
+
+  function svBtn(label, cls, fn, icon) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    if (icon) b.appendChild(icSvg(icon, "ic s"));
+    var sp = document.createElement("span");
+    sp.textContent = label;
+    b.appendChild(sp);
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function renderTrackCard() {
+    var card = $("trackCard");
+    if (!card) return;
+    var tgt = trackTarget();
+    var titleEl = $("trackTitle"), stateEl = $("trackState"), acts = $("trackActs");
+    if (acts) acts.innerHTML = "";
+    var exp = $("trackExp");
+    if (exp) { exp.innerHTML = ""; exp.classList.add("hidden"); }
+
+    if (!tgt) {
+      if (titleEl) titleEl.textContent = "조사 궤적";
+      if (stateEl) { stateEl.textContent = "기록 없음"; stateEl.className = "countPill"; }
+      setTrackStats(0, 0, 0);
+      paintTrackSvg();
+      if (acts) acts.appendChild(svBtn("현장조사 시작", "btn go", function () { openSurvey(); }, "i-route"));
+      return;
+    }
+
+    var d = tgt.d, st = surveyStats(d);
+    if (titleEl) titleEl.textContent = d.name || (tgt.live ? (d.active ? "지금 기록 중인 조사" : "저장하지 않은 조사") : "조사 기록");
+    if (stateEl) {
+      stateEl.textContent = d.active ? "기록 중" : (tgt.live ? "저장 대기" : "저장된 조사");
+      stateEl.className = "countPill" + (d.active ? " live" : "");
+    }
+    setTrackStats(st.dist, st.dur, st.pts);
+    paintTrackSvg();
+    if (!acts) return;
+
+    if (d.active) {
+      acts.appendChild(svBtn("현장조사 종료", "btn stop", surveyStop, "i-check"));
+      acts.appendChild(svBtn("사진 찍기", "btn violet", function () { var f = $("svPhotoInput"); if (f) f.click(); }, "i-camera"));
+      acts.appendChild(svBtn("조사 화면", "btn", function () { openSurvey(); }, "i-clipboard-check"));
+    } else if (tgt.live) {
+      acts.appendChild(svBtn("조사 기록 저장", "btn go", function () { openSurvey(); }, "i-check"));
+      acts.appendChild(svBtn("이어서 기록", "btn", function () { surveyStart(); }, "i-route"));
+      acts.appendChild(svBtn("버리기", "btn", surveyDiscard, "i-trash"));
+    } else {
+      acts.appendChild(svBtn("조사 화면", "btn", function () { openSurvey(); }, "i-clipboard-check"));
+      acts.appendChild(svBtn("삭제", "btn", function () { deleteSurvey(d.id); }, "i-trash"));
+    }
+
+    /* 내보내기 — 기록이 끝난 조사만 */
+    if (exp && !d.active && d.points && d.points.length) {
+      exp.classList.remove("hidden");
+      exp.appendChild(svBtn("GPX 저장", "btn sm", function () { exportSurveyGpx(d); }, "i-download"));
+      exp.appendChild(svBtn("GRS80 CSV", "btn sm", function () { exportSurveyCsv(d); }, "i-table"));
+    }
+  }
+
+  function renderSurveyList() {
+    var ul = $("surveyList");
+    if (!ul) return;
+    var list = loadSurveys().sort(function (a, b) {
+      return (b.endedAt || b.startedAt || 0) - (a.endedAt || a.startedAt || 0);
+    });
+    var cnt = $("surveyCount"), empty = $("surveyEmpty");
+    if (cnt) cnt.textContent = list.length + "건";
+    ul.innerHTML = "";
+    list.slice(0, 30).forEach(function (s) {
+      var st = surveyStats(s);
+      var li = document.createElement("li");
+      li.className = "svRow";
+      li.setAttribute("data-id", s.id);
+
+      var ic = document.createElement("span");
+      ic.className = "svRowIc";
+      ic.appendChild(icSvg("i-route", "ic s"));
+      li.appendChild(ic);
+
+      var body = document.createElement("div");
+      body.className = "svRowBody";
+      var nm = document.createElement("div");
+      nm.className = "svRowName";
+      nm.textContent = s.name;
+      var sub = document.createElement("div");
+      sub.className = "svRowSub";
+      sub.textContent = fmtDist(st.dist) + " · " + fmtDur(st.dur) +
+        (st.photos ? " · 사진 " + st.photos + "장" : "") + " · " + fmtWhen(s.startedAt);
+      body.appendChild(nm); body.appendChild(sub);
+      li.appendChild(body);
+
+      var acts = document.createElement("div");
+      acts.className = "svRowActs";
+      acts.appendChild(svBtn("보기", "ibtn sm", function () {
+        state.surveyView = s.id;
+        showTab("map");
+        renderTrackCard();
+        var card = $("trackCard");
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }));
+      acts.appendChild(svBtn("삭제", "ibtn sm", function () { deleteSurvey(s.id); }));
+      li.appendChild(acts);
+
+      ul.appendChild(li);
+    });
+    if (empty) empty.classList.toggle("hidden", list.length > 0);
+  }
+
+  /* ---------- 현장조사 시트 열기/닫기 (뒤로가기 기록 포함) ---------- */
+  function openSurveyNow() {
+    var el = $("surveyCard");
+    if (!el) return false;
+    if (!survey) survey = surveyBlank();
+    buildSvFolder();
+    el.classList.remove("hidden");
+    refreshBodyScroll();
+    paintSurvey();
+    osmInvalidate("sv");
+    return true;
+  }
+
+  function closeSurveyNow() {
+    var el = $("surveyCard");
+    if (!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    refreshBodyScroll();
+  }
+
+  function openSurvey() {
+    if (navOpenWrap("survey")) return;
+    if (!openSurveyNow()) return;
+    navPush();
+  }
+
+  function closeSurvey() {
+    if (!navOpenWrap("survey")) return;
+    closeSurveyNow();
+    navPop("survey");
+  }
+
+  function buildSvFolder() {
+    var sel = $("svFolder");
+    if (!sel) return;
+    var prev = sel.value;
+    sel.innerHTML = "";
+    var o0 = document.createElement("option");
+    o0.value = ""; o0.textContent = "미분류 (폴더 없음)";
+    sel.appendChild(o0);
+    foldersNow().forEach(function (fd) {
+      var o = document.createElement("option");
+      o.value = fd.id; o.textContent = fd.name;
+      sel.appendChild(o);
+    });
+    var ok = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === prev) ok = true;
+    sel.value = ok ? prev : "";
+  }
+
+  /* ===================================================================
+     3-4. 점검 상태 · 화면 유지 · 조사 내보내기(GPX·GRS80 CSV)
+     =================================================================== */
+
+  var STATUS = {
+    normal: { label: "정상", cls: "st-normal", icon: "i-check-circle" },
+    check: { label: "점검필요", cls: "st-check", icon: "i-info" },
+    done: { label: "조치완료", cls: "st-done", icon: "i-check" }
+  };
+
+  function statusOf(f) {
+    var s = f && f.status;
+    return (s && STATUS[s]) ? s : "";
+  }
+
+  function stPill(status) {
+    var sp = document.createElement("span");
+    var meta = STATUS[status];
+    if (!meta) return sp;
+    sp.className = "stPill " + meta.cls;
+    sp.appendChild(icSvg(meta.icon, "ic xs"));
+    var tx = document.createElement("span");
+    tx.textContent = meta.label;
+    sp.appendChild(tx);
+    return sp;
+  }
+
+  function stOptionsHtml(v) {
+    var out = "";
+    var list = [["", "선택 안 함", ""], ["normal", "정상", "st-normal"], ["check", "점검필요", "st-check"], ["done", "조치완료", "st-done"]];
+    list.forEach(function (o) {
+      out += '<button type="button" class="stOpt ' + o[2] + ((v || "") === o[0] ? " on" : "") +
+        '" data-st="' + o[0] + '">' + o[1] + "</button>";
+    });
+    return out;
+  }
+
+  function initStPick(box, initial, onChange) {
+    if (!box) return function () {};
+    var opts = box.querySelectorAll(".stOpt");
+    var set = function (v) {
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle("on", (opts[i].getAttribute("data-st") || "") === (v || ""));
+      }
+    };
+    set(initial);
+    for (var i = 0; i < opts.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          var v = b.getAttribute("data-st") || "";
+          set(v);
+          if (onChange) onChange(v);
+        });
+      })(opts[i]);
+    }
+    return set;
+  }
+
+  var stPickSet = null;
+  function resetNewStatus() {
+    state.newStatus = "";
+    if (stPickSet) stPickSet("");
+  }
+
+  /* ---------- 화면 꺼짐 방지 (Screen Wake Lock) ---------- */
+  var wake = { lock: null, on: false };
+
+  function wakePaint() {
+    ["svWakePill", "trackWakePill"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.toggle("hidden", !wake.on);
+    });
+  }
+
+  function wakeOn() {
+    if (!navigator.wakeLock || typeof navigator.wakeLock.request !== "function") { wakePaint(); return; }
+    if (wake.lock) { wakePaint(); return; }
+    var req;
+    try { req = navigator.wakeLock.request("screen"); }
+    catch (e) { wakePaint(); return; }
+    if (!req || typeof req.then !== "function") { wakePaint(); return; }
+    req.then(function (lock) {
+      wake.lock = lock;
+      wake.on = true;
+      try {
+        lock.addEventListener("release", function () {
+          wake.lock = null; wake.on = false; wakePaint();
+        });
+      } catch (e) {}
+      wakePaint();
+    })["catch"](function () {
+      wake.on = false;
+      wakePaint();
+    });
+  }
+
+  function wakeOff() {
+    var lock = wake.lock;
+    wake.lock = null;
+    wake.on = false;
+    if (lock) { try { lock.release(); } catch (e) {} }
+    wakePaint();
+  }
+
+  function wakeSync() {
+    if (survey && survey.active) wakeOn(); else wakeOff();
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { wake.lock = null; wake.on = false; wakePaint(); return; }
+    if (survey && survey.active) wakeOn();
+  });
+
+  /* ---------- 조사 내보내기 ---------- */
+  function escXml(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function isoTime(t) {
+    try { return new Date(t || Date.now()).toISOString(); }
+    catch (e) { return new Date().toISOString(); }
+  }
+  function localTime(t) {
+    var d = new Date(t || Date.now());
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " +
+      p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function safeFileName(s) {
+    return String(s || "현장조사").replace(/[\\\/:*?"<>|]+/g, "_").replace(/\s+/g, "_").slice(0, 60);
+  }
+
+  function surveyGpxText(d) {
+    var name = d.name || "현장조사";
+    var out = [];
+    out.push('<?xml version="1.0" encoding="UTF-8"?>');
+    out.push('<gpx version="1.1" creator="현장조사 및 시설물 위치 관리" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">');
+    out.push('  <metadata><name>' + escXml(name) + '</name><time>' + isoTime(d.startedAt) + '</time></metadata>');
+    out.push('  <trk><name>' + escXml(name) + '</name><type>survey</type><trkseg>');
+    (d.points || []).forEach(function (p) {
+      out.push('    <trkpt lat="' + Number(p.lat).toFixed(7) + '" lon="' + Number(p.lon).toFixed(7) + '">' +
+        '<time>' + isoTime(p.t) + '</time></trkpt>');
+    });
+    out.push('  </trkseg></trk>');
+    (d.photos || []).forEach(function (ph, i) {
+      if (ph.lat === null || ph.lon === null || !isFinite(ph.lat) || !isFinite(ph.lon)) return;
+      out.push('  <wpt lat="' + Number(ph.lat).toFixed(7) + '" lon="' + Number(ph.lon).toFixed(7) + '">' +
+        '<time>' + isoTime(ph.t) + '</time>' +
+        '<name>' + escXml(name + " 사진 " + (i + 1)) + '</name>' +
+        '<desc>' + escXml(ph.memo || "현장 사진") + '</desc><sym>Photo</sym></wpt>');
+    });
+    out.push('</gpx>');
+    return out.join("\n");
+  }
+
+  /* GRS80 CSV — 활성 원점의 X(동거)·Y(북거)를 함께 넣는다 */
+  function surveyCsvText(d) {
+    var code = settings.crs || "EPSG:5186";
+    if (code === "GEO") code = "EPSG:5186";
+    var crs = crsOf(code);
+    var rows = [];
+    rows.push(["순번", "구분", "위도", "경도", "EPSG", "GRS80_X(동거)", "GRS80_Y(북거)", "시각", "메모", "사진"]);
+    var n = 0;
+    (d.points || []).forEach(function (p) {
+      n++;
+      var xy = tmForward(p.lat, p.lon, crs);
+      rows.push([n, "궤적", Number(p.lat).toFixed(7), Number(p.lon).toFixed(7), crs.code,
+        xy.E.toFixed(3), xy.N.toFixed(3), localTime(p.t), "", ""]);
+    });
+    (d.photos || []).forEach(function (ph, i) {
+      if (ph.lat === null || ph.lon === null || !isFinite(ph.lat) || !isFinite(ph.lon)) return;
+      n++;
+      var xy2 = tmForward(ph.lat, ph.lon, crs);
+      rows.push([n, "사진", Number(ph.lat).toFixed(7), Number(ph.lon).toFixed(7), crs.code,
+        xy2.E.toFixed(3), xy2.N.toFixed(3), localTime(ph.t), ph.memo || "", "사진 " + (i + 1)]);
+    });
+    var csv = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+    return csv;
+  }
+
+  function exportSurveyGpx(d) {
+    if (!d || !d.points || !d.points.length) { toast("내보낼 궤적이 없습니다."); return; }
+    var ok = downloadFile(safeFileName(d.name) + ".gpx", surveyGpxText(d), "application/gpx+xml");
+    toast(ok ? "GPX 파일을 저장했습니다. 구글 어스·QGIS에서 열 수 있습니다."
+             : "파일 저장이 막혔습니다. 브라우저에서 다운로드를 허용해 주세요.", ok ? 2600 : 3600);
+  }
+
+  function exportSurveyCsv(d) {
+    if (!d || !d.points || !d.points.length) { toast("내보낼 궤적이 없습니다."); return; }
+    var ok = downloadFile(safeFileName(d.name) + "_GRS80.csv", surveyCsvText(d), "text/csv");
+    toast(ok ? "GRS80 CSV 파일을 저장했습니다. 엑셀에서 바로 열립니다."
+             : "파일 저장이 막혔습니다. 브라우저에서 다운로드를 허용해 주세요.", ok ? 2600 : 3600);
   }
 
   /* ===================================================================
@@ -1838,7 +3483,10 @@
     tab: "home",        /* home | map | list | settings */
     homeQuery: "",
     listQuery: "",
-    gps: { active: false, watch: null, lat: null, lon: null, acc: null, at: 0, err: null, waiting: false }
+    newStatus: "",      /* 등록 시 고른 점검 상태 */
+    statusFilter: "",   /* 목록 상태 필터: "" | normal | check | done */
+    gps: { active: false, watch: null, lat: null, lon: null, acc: null, at: 0, err: null, waiting: false },
+    surveyView: null    /* 지도 탭에서 보고 있는 저장된 조사 id */
   };
 
   function currentCrs() {
@@ -2093,6 +3741,9 @@
     if (c.folderId && folderById(c.folderId)) {
       badges += '<span class="badge sub"><svg class="ic xs"><use href="#i-folder"/></svg>' + escHtml(folderName(c.folderId)) + "</span>";
     }
+    if (c.status && STATUS[c.status]) {
+      badges += '<span class="stPill ' + STATUS[c.status].cls + '">' + STATUS[c.status].label + "</span>";
+    }
     if (!c.id) badges += '<span class="badge warnb">저장 안 됨</span>';
     els.tBadges.innerHTML = badges;
     if (els.tabMapDot) els.tabMapDot.classList.remove("hidden");
@@ -2106,7 +3757,7 @@
       els.tPhotos.innerHTML = "";
       if (phs.length) {
         els.tPhotos.classList.remove("hidden");
-        renderThumbs(els.tPhotos, phs, { onOpen: function (i) { openLightbox(phs, i); } });
+        renderThumbs(els.tPhotos, phs, { onOpen: function (i) { openLightbox(phs, i, { kind: "current" }); } });
       } else {
         els.tPhotos.classList.add("hidden");
       }
@@ -2210,6 +3861,7 @@
     var lines = [];
     lines.push("[" + (c.name || "시설물") + "]");
     if (c.memo) lines.push(c.memo);
+    if (c.status && STATUS[c.status]) lines.push("· 점검 상태 " + STATUS[c.status].label);
     if (c.folderId && folderById(c.folderId)) lines.push("· 폴더 " + folderName(c.folderId));
     lines.push("");
     if (!crs.geo && c.E !== null && c.E !== undefined) {
@@ -2255,7 +3907,7 @@
     } catch (e) { copyShareText(c); }
   }
 
-  function openSheet(c) {
+  function openSheetNow(c) {
     if (!c) return;
     shareTarget = c;
     $("sheetTitle").textContent = (c.name || "시설물") + " 공유";
@@ -2263,14 +3915,44 @@
     $("sheetShare").classList.toggle("hidden", !navigator.share);
     $("sheetPage").classList.toggle("hidden", !pageLinkUrl(c));
     $("sheetWrap").classList.remove("hidden");
+    refreshBodyScroll();
   }
-  function closeSheet() {
-    $("sheetWrap").classList.add("hidden");
+  function closeSheetNow() {
+    var el = $("sheetWrap");
+    if (!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
     shareTarget = null;
+    refreshBodyScroll();
   }
 
-  function openHelp() { $("helpSheet").classList.remove("hidden"); }
-  function closeHelp() { $("helpSheet").classList.add("hidden"); }
+  function openSheet(c) {
+    if (!c || navOpenWrap("share")) return;
+    openSheetNow(c);
+    navPush({ fid: c.id || null });
+  }
+  function closeSheet() {
+    if (!navOpenWrap("share")) return;
+    closeSheetNow();
+    navPop("share");
+  }
+
+  function openHelpNow() { $("helpSheet").classList.remove("hidden"); refreshBodyScroll(); }
+  function closeHelpNow() {
+    var el = $("helpSheet");
+    if (!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    refreshBodyScroll();
+  }
+  function openHelp() {
+    if (navOpenWrap("help")) return;
+    openHelpNow();
+    navPush();
+  }
+  function closeHelp() {
+    if (!navOpenWrap("help")) return;
+    closeHelpNow();
+    navPop("help");
+  }
 
   /* 링크로 열렸을 때 좌표 채우기: ?name=..&epsg=5186&x=..&y=..&z=..&memo=.. */
   function parseQuery() {
@@ -2342,7 +4024,7 @@
     renderList();
     closeRegister();
     els.addState.textContent = "";
-    showTab("map");
+    showTab("map", { replace: true });
     toast("공유된 위치를 열었습니다.");
     return true;
   }
@@ -2357,7 +4039,8 @@
     var memo = (els.inMemo.value || "").trim();
     var fid = els.inFolder ? (els.inFolder.value || null) : null;
     if (c.id) {
-      updateFacility(c.id, { name: name, memo: memo, folderId: fid });
+      updateFacility(c.id, { name: name, memo: memo, folderId: fid, status: state.newStatus || "" });
+      resetNewStatus();
       toast("저장했습니다.");
       setCurrent(loadFacilities().filter(function (f) { return f.id === c.id; })[0] || c);
       return;
@@ -2375,28 +4058,25 @@
       id: newId(), name: name, memo: memo, code: c.code,
       E: c.E, N: c.N, z: c.z, swapped: c.swapped,
       lat: c.lat, lon: c.lon, createdAt: Date.now(), folderId: fid,
+      status: state.newStatus || "",
       photos: photos
     };
     list.unshift(fac);
-    var saved = saveFacilities(list, { quiet: true });
-    var photoDropped = false;
-    if (!saved && lastWriteQuota && photos.length) {
-      /* 사진 때문에 용량이 찼으면 사진만 빼고 저장한다 — 입력한 이름·메모는 잃지 않게 */
-      fac.photos = [];
-      saved = saveFacilities(list, { quiet: true });
-      photoDropped = !!saved;
-    }
-    if (!saved) {
+    /* 사진 때문에 용량이 찼으면 사진을 줄여 가며 저장한다 — 입력한 이름·메모는 잃지 않게 */
+    var kept = saveFacilitiesWithPhotos(list, fac, photos);
+    if (kept < 0) {
       list.shift();
       memFacilities = list;
-      toast(lastWriteQuota ? QUOTA_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
+      toast(lastWriteQuota ? QUOTA_FULL_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
       return;
     }
+    var photoDropped = kept < photos.length;
     els.inName.value = "";
     els.inMemo.value = "";
     clearAddPhotos();
+    resetNewStatus();
     toast(photoDropped
-      ? "공간이 부족해 사진 없이 저장했습니다. 사진을 정리한 뒤 수정에서 다시 넣어 주세요."
+      ? photoDropMsg(kept)
       : ("\"" + name + "\" 저장 완료 (" + loadFacilities().length + "곳)"),
       photoDropped ? 4800 : 2200);
     els.addState.textContent = "";
@@ -2442,6 +4122,7 @@
       id: f.id, name: f.name, memo: f.memo || "", code: f.code,
       E: f.E, N: f.N, z: f.z, swapped: !!f.swapped,
       lat: f.lat, lon: f.lon, createdAt: f.createdAt, folderId: folderIdOf(f) || null,
+      status: statusOf(f),
       photos: photosOf(f)
     });
     closeRegister();
@@ -2467,6 +4148,28 @@
       b.appendChild(c);
     }
     b.addEventListener("click", function () { setFilter(key); });
+    return b;
+  }
+
+  /* 상태 필터 칩 (목록 탭) */
+  var flagSig = "";
+  function flagChip(label, key, n) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (key ? " st-" + key : "") + (state.statusFilter === key ? " on" : "");
+    b.setAttribute("data-stf", key);
+    b.setAttribute("aria-pressed", state.statusFilter === key ? "true" : "false");
+    var t = document.createElement("span");
+    t.textContent = label;
+    b.appendChild(t);
+    var c = document.createElement("span");
+    c.className = "n";
+    c.textContent = n;
+    b.appendChild(c);
+    b.addEventListener("click", function () {
+      state.statusFilter = (state.statusFilter === key) ? "" : key;
+      renderList();
+    });
     return b;
   }
 
@@ -2531,6 +4234,10 @@
         '<input type="text" class="eMemo" value="' + escAttr(dr ? dr.memo : (f.memo || "")) + '" placeholder="메모" aria-label="메모" enterkeyhint="done"></label>' +
         '<div class="folderPick"><label class="iw"><svg class="ic s"><use href="#i-folder"/></svg>' +
         '<select class="eFolder" aria-label="폴더"></select></label></div>' +
+        '<div class="stLabel">점검 상태 <em>선택</em></div>' +
+        '<div class="stPick eStatus" role="group" aria-label="점검 상태">' +
+          stOptionsHtml(dr ? dr.status : f.status) +
+        '</div>' +
         '<div class="photoBlock flat">' +
           '<div class="photoHead"><svg class="ic s"><use href="#i-camera"/></svg><span class="lbl">사진</span><span class="photoCount eCount"></span></div>' +
           '<div class="photoRow ePhotos"></div>' +
@@ -2552,19 +4259,21 @@
       });
       es.value = dr ? (dr.folderId || "") : folderIdOf(f);
 
+      var stVal = dr ? (dr.status || "") : (f.status || "");
       var formPhotos = (dr ? dr.photos : photosOf(f)).slice();
       var syncDraft = function () {
         state.editDraft = {
           id: f.id, name: en.value, memo: em.value,
-          folderId: es.value || null, photos: formPhotos.slice()
+          folderId: es.value || null, photos: formPhotos.slice(), status: stVal
         };
       };
+      initStPick(form.querySelector(".eStatus"), stVal, function (v) { stVal = v; syncDraft(); });
       var refreshPhotos = function () {
         var box = form.querySelector(".ePhotos");
         box.innerHTML = "";
         renderThumbs(box, formPhotos, {
           onRemove: function (idx) { formPhotos.splice(idx, 1); refreshPhotos(); syncDraft(); },
-          onOpen: function (idx) { openLightbox(formPhotos, idx); }
+          onOpen: function (idx) { openLightbox(formPhotos, idx, { kind: "edit", fid: f.id }); }
         });
         form.querySelector(".eCount").textContent = formPhotos.length + "/" + PHOTO_MAX;
         form.querySelector(".ePick").classList.toggle("hidden", formPhotos.length >= PHOTO_MAX);
@@ -2584,7 +4293,7 @@
         });
       });
 
-      var commit = function () { commitEdit(f.id, en, em, es, formPhotos); };
+      var commit = function () { commitEdit(f.id, en, em, es, formPhotos, stVal); };
       form.querySelector(".eSave").addEventListener("click", commit);
       [en, em].forEach(function (inp) {
         inp.addEventListener("input", syncDraft);
@@ -2622,7 +4331,7 @@
       }
       th.addEventListener("click", function (ev) {
         ev.stopPropagation(); ev.preventDefault();
-        openLightbox(phs, 0);
+        openLightbox(phs, 0, { kind: "list", fid: f.id });
       });
     } else {
       th.appendChild(icSvg("i-pin", "ic xs ph"));
@@ -2648,6 +4357,8 @@
 
     var sub = document.createElement("span");
     sub.className = "itemSub";
+    var stKey2 = statusOf(f);
+    if (stKey2) sub.appendChild(stPill(stKey2));
     if (f.memo) {
       var mm = document.createElement("span");
       mm.className = "itemMemo";
@@ -2708,8 +4419,8 @@
     }, 80);
   }
 
-  /* 편집 저장 — 이름·메모·폴더·사진을 한 번에 반영 */
-  function commitEdit(id, en, em, es, photos) {
+  /* 편집 저장 — 이름·메모·폴더·상태·사진을 한 번에 반영 */
+  function commitEdit(id, en, em, es, photos, status) {
     var n = (en.value || "").trim();
     var mm = (em.value || "").trim();
     if (!n) { toast("시설명을 넣어 주세요."); try { en.focus(); } catch (e) {} return; }
@@ -2722,35 +4433,29 @@
       return;
     }
     var ph = photos || [];
-    var apply = function (withPhotos) {
-      target.name = n; target.memo = mm; target.folderId = fid;
-      if (withPhotos) target.photos = ph.slice();
-      else delete target.photos;
-      target.updatedAt = Date.now();
-      return saveFacilities(list, { quiet: true });
-    };
-    var ok = apply(true);
-    var photoDropped = false;
-    if (!ok && lastWriteQuota && ph.length) {
-      ok = apply(false);
-      photoDropped = !!ok;
-    }
-    if (!ok) {
-      toast(lastWriteQuota ? QUOTA_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
+    target.name = n; target.memo = mm; target.folderId = fid;
+    target.status = status === undefined ? statusOf(target) : (status || "");
+    target.updatedAt = Date.now();
+    /* 사진이 공간을 넘으면 사진을 줄여 가며 저장한다 — 이름·메모는 잃지 않게 */
+    var kept = saveFacilitiesWithPhotos(list, target, ph);
+    if (kept < 0) {
+      toast(lastWriteQuota ? QUOTA_FULL_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
       return;
     }
+    var photoDropped = kept < ph.length;
     state.editingId = null;
     state.editDraft = null;
     if (state.current && state.current.id === id) {
       state.current.name = n;
       state.current.memo = mm;
       state.current.folderId = fid;
+      state.current.status = target.status;
       state.current.photos = photosOf(target);
       renderTarget();
     }
     renderList();
     toast(photoDropped
-      ? "이름·메모는 저장했습니다. 사진은 저장 공간이 부족해 넣지 못했습니다."
+      ? (kept > 0 ? photoDropMsg(kept) : "이름·메모는 저장했습니다. " + photoDropMsg(0))
       : "수정했습니다.");
   }
 
@@ -2768,6 +4473,8 @@
     var q = (state.homeQuery || "").trim().toLowerCase();
     var items = q ? all.filter(function (f) { return matchQuery(f, q); }) : all;
     if (els.homeCount) els.homeCount.textContent = all.length + "곳";
+    var gps = state.gps;
+    var hasFix = gps.active && gps.lat !== null && gps.lat !== undefined;
 
     box.innerHTML = "";
     items.slice(0, 40).forEach(function (f) {
@@ -2792,28 +4499,29 @@
 
       var body = document.createElement("span");
       body.className = "hBody";
+      var htop = document.createElement("span");
+      htop.className = "hTop";
       var nm = document.createElement("span");
       nm.className = "hName";
       nm.textContent = f.name || "이름 없음";
-      body.appendChild(nm);
+      htop.appendChild(nm);
+      var stKey = statusOf(f);
+      if (stKey) htop.appendChild(stPill(stKey));
+      body.appendChild(htop);
 
-      var crs = crsOf(f.code);
-      var originTxt = crs.geo ? "위·경도" : crs.short + "원점";
-      var fName = folderName(folderIdOf(f));
-      var subTxt = f.memo ? f.memo : originTxt;
-      if (fName) subTxt += " · " + fName;
+      /* 한 줄 설명: 현재 위치에서의 거리 → 폴더 */
+      var fName = folderName(folderIdOf(f)) || "미분류";
+      var headTxt = hasFix
+        ? "현재 위치에서 약 " + fmtDist(distanceM(gps.lat, gps.lon, f.lat, f.lon))
+        : ("위도 " + fmt(f.lat, 4) + " · 경도 " + fmt(f.lon, 4));
       var sub = document.createElement("span");
       sub.className = "hSub";
-      sub.textContent = subTxt;
+      sub.appendChild(icSvg("i-pin", "ic xs"));
+      var subTxt = document.createElement("span");
+      subTxt.textContent = headTxt + "  ·  " + fName;
+      sub.appendChild(subTxt);
       body.appendChild(sub);
       btn.appendChild(body);
-
-      if (state.gps.active && state.gps.lat !== null) {
-        var db = document.createElement("span");
-        db.className = "hDist";
-        db.textContent = fmtDist(distanceM(state.gps.lat, state.gps.lon, f.lat, f.lon));
-        btn.appendChild(db);
-      }
 
       var ch = document.createElement("span");
       ch.className = "hChev";
@@ -2843,6 +4551,7 @@
 
   function showTab(name, opt) {
     if (!TAB_VIEW[name]) name = "home";
+    var tabChanged = state.tab !== name;
     state.tab = name;
     Object.keys(TAB_VIEW).forEach(function (k) {
       var v = $(TAB_VIEW[k]);
@@ -2857,26 +4566,42 @@
     catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
     if (name === "home") renderHome();
     if (name === "list") renderList();
-    if (name === "map") updateGpsView();
+    if (name === "map") { updateGpsView(); renderTrackCard(); paintTrackStats(); paintTrackSvg(); osmInvalidate("track"); }
     if (name === "settings") { syncSetCrs(); renderFolderMgr(); }
+    /* 탭이 바뀌면 브라우저 기록을 남긴다 (뒤로/앞으로로 탭을 오가도록) */
+    if (tabChanged) {
+      if (opt && opt.replace) navReplace();
+      else navPush();
+    }
   }
 
   /* ---------- 시설 등록 시트 ---------- */
-  function openRegister() {
+  function openRegisterNow() {
     var el = $("addCard");
-    if (!el) return;
+    if (!el) return false;
     el.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+    refreshBodyScroll();
     var p = $("paste");
     if (p && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
       try { p.focus(); } catch (e) {}
     }
+    return true;
   }
-  function closeRegister() {
+  function closeRegisterNow() {
     var el = $("addCard");
     if (!el || el.classList.contains("hidden")) return;
     el.classList.add("hidden");
-    document.body.style.overflow = "";
+    refreshBodyScroll();
+  }
+  function openRegister() {
+    if (navOpenWrap("register")) return;
+    if (!openRegisterNow()) return;
+    navPush();
+  }
+  function closeRegister() {
+    if (!navOpenWrap("register")) return;
+    closeRegisterNow();
+    navPop("register");
   }
 
   var chipsSig = "";
@@ -2896,6 +4621,11 @@
         return [f.name || "", f.memo || "", folderName(folderIdOf(f)) || ""].join(" ").toLowerCase().indexOf(lq) >= 0;
       });
     }
+    /* 점검 상태 빠른 필터 */
+    var preStatus = list;
+    var stCounts = { normal: 0, check: 0, done: 0 };
+    preStatus.forEach(function (f) { var k = statusOf(f); if (k) stCounts[k]++; });
+    if (state.statusFilter) list = list.filter(function (f) { return statusOf(f) === state.statusFilter; });
     var folders = foldersNow();
     var ul = els.facList;
 
@@ -2941,6 +4671,26 @@
       }
     }
 
+    /* 상태 필터 칩 */
+    if (els.flagChips) {
+      var fsig = state.statusFilter + "|" + stCounts.normal + "," + stCounts.check + "," + stCounts.done + "|" + preStatus.length;
+      if (fsig !== flagSig) {
+        flagSig = fsig;
+        els.flagChips.innerHTML = "";
+        els.flagChips.appendChild(flagChip("전체", "", preStatus.length));
+        els.flagChips.appendChild(flagChip("정상", "normal", stCounts.normal));
+        els.flagChips.appendChild(flagChip("점검필요", "check", stCounts.check));
+        els.flagChips.appendChild(flagChip("조치완료", "done", stCounts.done));
+      } else {
+        var fbs = els.flagChips.getElementsByTagName("button");
+        for (var fi = 0; fi < fbs.length; fi++) {
+          var fon = (fbs[fi].getAttribute("data-stf") || "") === state.statusFilter;
+          fbs[fi].classList.toggle("on", fon);
+          fbs[fi].setAttribute("aria-pressed", fon ? "true" : "false");
+        }
+      }
+    }
+
     /* 그룹 */
     ul.innerHTML = "";
     var shown = 0;
@@ -2970,7 +4720,9 @@
       if (!defTxt) { defTxt = els.listEmpty.innerHTML; els.listEmpty.setAttribute("data-def", defTxt); }
       els.listEmpty.innerHTML = lq
         ? "검색 결과가 없습니다.<br>다른 이름이나 메모로 찾아보세요."
-        : defTxt;
+        : (state.statusFilter
+            ? "선택한 점검 상태의 시설물이 없습니다.<br>위 상태 칩을 다시 눌러 전체로 돌아가세요."
+            : defTxt);
     }
     if (els.listClear) els.listClear.classList.toggle("hidden", !(state.listQuery || "").length);
     els.clearAllBtn.classList.toggle("hidden", allCount === 0);
@@ -2981,17 +4733,21 @@
 
     /* 저장 공간 사용량 (사진이 쌓이면 5MB 한도에 가까워진다) */
     if (els.spaceInfo) {
-      if (!list.length) {
+      var svs = loadSurveys();
+      if (!list.length && !svs.length) {
         els.spaceInfo.textContent = "";
       } else {
         var used = 0;
-        try { used = JSON.stringify(list).length + JSON.stringify(folders).length; } catch (e) { used = 0; }
+        try { used = JSON.stringify(list).length + JSON.stringify(folders).length + JSON.stringify(svs).length; } catch (e) { used = 0; }
         var mb = used / 1048576;
         var photoCount = 0;
         list.forEach(function (f) { photoCount += photosOf(f).length; });
+        var svPhotoCount = 0;
+        svs.forEach(function (s) { svPhotoCount += (s.photos || []).length; });
         var sizeTxt = used < 1048576 ? Math.round(used / 1024) + "KB" : mb.toFixed(1) + "MB";
         els.spaceInfo.textContent = "저장 공간 " + sizeTxt + " / 5MB" +
-          (photoCount ? " · 사진 " + photoCount + "장" : "");
+          (photoCount + svPhotoCount ? " · 사진 " + (photoCount + svPhotoCount) + "장" : "") +
+          (svs.length ? " · 조사 " + svs.length + "건" : "");
         els.spaceInfo.classList.toggle("near", mb > 3.6);
       }
     }
@@ -3180,10 +4936,10 @@
     if (el) el.classList.add("hidden");
   }
 
-  function openMoveSheet(id) {
+  function openMoveSheetNow(id) {
     var list = loadFacilities(), f = null;
     for (var i = 0; i < list.length; i++) if (list[i].id === id) f = list[i];
-    if (!f) return;
+    if (!f) return false;
     state.moveId = id;
     $("moveTitle").textContent = (f.name || "시설") + " — 폴더 이동";
     var box = $("moveList");
@@ -3208,10 +4964,25 @@
       box.appendChild(b);
     });
     $("moveSheet").classList.remove("hidden");
+    refreshBodyScroll();
+    return true;
+  }
+  function closeMoveSheetNow() {
+    var el = $("moveSheet");
+    if (!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    state.moveId = null;
+    refreshBodyScroll();
+  }
+  function openMoveSheet(id) {
+    if (navOpenWrap("move")) return;
+    if (!openMoveSheetNow(id)) return;
+    navPush({ fid: id });
   }
   function closeMoveSheet() {
-    $("moveSheet").classList.add("hidden");
-    state.moveId = null;
+    if (!navOpenWrap("move")) return;
+    closeMoveSheetNow();
+    navPop("move");
   }
 
   function moveFacilityTo(id, folderId) {
@@ -3297,6 +5068,7 @@
     g.at = pos.timestamp || Date.now();
     g.waiting = false;
     g.err = null;
+    if (survey && survey.active) surveyAddPoint(g.lat, g.lon, g.at);
     var now = Date.now();
     if (now - lastRender > 700) { lastRender = now; updateGpsView(); renderList(); }
     else if (!pendingRender) {
@@ -3314,56 +5086,58 @@
 
   function updateGpsView() {
     var g = state.gps;
-    els.gpsDot.className = "dot" + (g.err ? " err" : (g.active && g.lat !== null ? " on" : ""));
-    if (els.gpsTag) els.gpsTag.className = "stateTag" + (g.err ? " err" : (g.active && g.lat !== null ? " on" : ""));
-    if (els.gpsMiniDot) els.gpsMiniDot.className = "dot" + (g.err ? " err" : (g.active && g.lat !== null ? " on" : ""));
+    var on = g.active && g.lat !== null && g.lat !== undefined;
+    els.gpsDot.className = "dot" + (g.err ? " err" : (on ? " on" : ""));
+    if (els.gpsTag) els.gpsTag.className = "stateTag" + (g.err ? " err" : (on ? " on" : ""));
+    if (els.gpsMiniDot) els.gpsMiniDot.className = "dot" + (g.err ? " err" : (on ? " on" : ""));
     var mini = "", miniBtnTxt = "켜기";
     if (g.err) { mini = "위치를 켤 수 없습니다"; miniBtnTxt = "다시 시도"; }
-    else if (g.active && g.lat !== null) { mini = "위치 확인됨 ±" + Math.round(g.acc || 0) + "m"; miniBtnTxt = "끄기"; }
+    else if (on) { mini = "위치 확인됨 ±" + Math.round(g.acc || 0) + "m"; miniBtnTxt = "끄기"; }
     else if (g.active) { mini = "GPS 신호를 기다리는 중…"; miniBtnTxt = "취소"; }
     else { mini = "GPS 꺼짐 · 위치를 켜면 거리·방향"; }
     if (els.gpsMiniTxt) els.gpsMiniTxt.textContent = mini;
     if (els.gpsMiniBtn) els.gpsMiniBtn.textContent = miniBtnTxt;
-    if (els.gpsSaveBtn) els.gpsSaveBtn.classList.toggle("hidden", !(g.active && g.lat !== null));
+    if (els.gpsSaveBtn) els.gpsSaveBtn.classList.toggle("hidden", !on);
+    if (els.gpsOffBtn) els.gpsOffBtn.classList.toggle("hidden", !on);
+
+    if (els.gpsBtn) {
+      els.gpsBtn.classList.toggle("waiting", !!(g.active && !on && !g.err));
+      els.gpsBtn.classList.toggle("err", !!g.err);
+    }
 
     if (g.err) {
-      els.gpsTitle.textContent = "위치 오류";
+      els.gpsTitle.textContent = "GPS 오류";
       els.gpsAcc.textContent = "";
       els.gpsMsg.textContent = g.err;
       els.gpsMsg.classList.add("err");
       setLabel(els.gpsBtn, "다시 시도");
-      els.gpsBtn.classList.remove("on");
       els.gpsCoord.textContent = "";
-    } else if (g.active && g.lat !== null) {
+    } else if (on) {
       var age = Math.max(0, Math.round((Date.now() - g.at) / 1000));
-      els.gpsTitle.textContent = "위치 확인됨";
-      els.gpsAcc.textContent = "±" + Math.round(g.acc || 0) + "m";
+      els.gpsTitle.textContent = "GPS 연결됨";
+      els.gpsAcc.textContent = "";
       els.gpsMsg.classList.remove("err");
-      els.gpsMsg.textContent = (g.acc && g.acc > 30)
-        ? "정확도가 낮습니다. 하늘이 트인 곳에서 잠시 기다려 보세요."
-        : "이동하면 거리·방향이 갱신됩니다.";
-      setLabel(els.gpsBtn, "위치 끄기");
-      els.gpsBtn.classList.add("on");
-      els.gpsCoord.textContent = fmt(g.lat, 7) + ", " + fmt(g.lon, 7) + " · " + age + "초 전";
+      els.gpsMsg.textContent = "위도 " + fmt(g.lat, 6) + "  |  경도 " + fmt(g.lon, 6);
+      setLabel(els.gpsBtn, "현재 위치 새로고침");
+      els.gpsCoord.textContent = "정확도 ±" + Math.round(g.acc || 0) + " m · " + age + "초 전 · 누르면 새로 고칩니다";
     } else if (g.active) {
-      els.gpsTitle.textContent = "위치 확인 중";
+      els.gpsTitle.textContent = "GPS 연결 중";
       els.gpsAcc.textContent = "";
       els.gpsMsg.classList.remove("err");
       els.gpsMsg.textContent = "GPS 신호를 기다리는 중…";
-      setLabel(els.gpsBtn, "취소");
-      els.gpsBtn.classList.add("on");
-      els.gpsCoord.textContent = "";
+      setLabel(els.gpsBtn, "기다리는 중 · 눌러서 취소");
+      els.gpsCoord.textContent = "하늘이 트인 곳에서 10~20초 기다려 보세요.";
     } else {
       els.gpsTitle.textContent = "GPS 꺼짐";
       els.gpsAcc.textContent = "";
       els.gpsMsg.classList.remove("err");
       els.gpsMsg.textContent = "위치를 켜면 시설까지 거리와 방향을 확인할 수 있습니다.";
-      setLabel(els.gpsBtn, "현재 위치 확인");
-      els.gpsBtn.classList.remove("on");
+      setLabel(els.gpsBtn, "내 위치 확인하기");
       els.gpsCoord.textContent = "";
     }
 
     updateDistance();
+    if (survey && navOpenWrap("survey")) paintSurvey();
   }
 
   function updateDistance() {
@@ -3418,10 +5192,11 @@
 
   function exportJson() {
     var list = loadFacilities();
-    if (!list.length) { toast("저장한 시설이 없습니다."); return; }
+    var surveys = loadSurveys();
+    if (!list.length && !surveys.length) { toast("저장한 시설이나 조사 기록이 없습니다."); return; }
     var payload = {
-      app: "grs80-facility-viewer", version: 2, exportedAt: new Date().toISOString(),
-      folders: foldersNow(), facilities: list
+      app: "grs80-facility-viewer", version: 3, exportedAt: new Date().toISOString(),
+      folders: foldersNow(), facilities: list, surveys: surveys
     };
     var ok = downloadFile("시설물_위치목록_" + stamp() + ".json", JSON.stringify(payload, null, 2), "application/json");
     toast(ok ? "백업 파일을 저장했습니다." : "파일 저장이 막혔습니다. 브라우저에서 다운로드를 허용해 주세요.");
@@ -3481,11 +5256,13 @@
 
   function importText(text, fileName) {
     var incoming = [];
+    var addedSurveys = 0;
     var t = text.replace(/^\uFEFF/, "").trim();
     if (t.charAt(0) === "{" || t.charAt(0) === "[") {
       var obj = JSON.parse(t);
       var arr = Array.isArray(obj) ? obj : (obj.facilities || []);
       var inFolders = (!Array.isArray(obj) && Array.isArray(obj.folders)) ? obj.folders : [];
+      var inSurveys = (!Array.isArray(obj) && Array.isArray(obj.surveys)) ? obj.surveys : [];
       var folderMap = {};
 
       /* 폴더 먼저 합치기 — id가 같으면 그대로, 이름이 같으면 그 폴더로, 없으면 새로 만든다 */
@@ -3509,6 +5286,33 @@
         saveFolders(local);
       }
 
+      /* 조사 기록 합치기 — 같은 id 는 건너뛴다 */
+      if (inSurveys.length) {
+        var haveS = loadSurveys();
+        inSurveys.forEach(function (s) {
+          if (!s || !Array.isArray(s.points) || !s.points.length) return;
+          var pts = [];
+          s.points.forEach(function (p) {
+            if (p && isFinite(p.lat) && isFinite(p.lon)) pts.push({ lat: +p.lat, lon: +p.lon, t: p.t || 0 });
+          });
+          if (!pts.length) return;
+          var sid = s.id || newId("s");
+          for (var q = 0; q < haveS.length; q++) if (haveS[q].id === sid) return;
+          haveS.push({
+            id: sid, name: s.name || "현장조사", memo: s.memo || "",
+            folderId: s.folderId ? (folderMap[s.folderId] || (folderById(s.folderId) ? s.folderId : null)) : null,
+            startedAt: s.startedAt || pts[0].t || Date.now(), endedAt: s.endedAt || 0,
+            points: pts, photos: surveyPhotosOf(s)
+          });
+          addedSurveys++;
+        });
+        if (addedSurveys) {
+          saveSurveys(haveS);
+          renderSurveyList();
+          renderTrackCard();
+        }
+      }
+
       arr.forEach(function (f) {
         var lat = Number(f.lat), lon = Number(f.lon);
         if (!isFinite(lat) || !isFinite(lon)) return;
@@ -3519,7 +5323,8 @@
           id: f.id || newId(), name: f.name || "이름 없음", memo: f.memo || "",
           code: f.code || "GEO", E: f.E === undefined ? null : f.E, N: f.N === undefined ? null : f.N,
           z: f.z === undefined ? null : f.z, swapped: !!f.swapped,
-          lat: lat, lon: lon, createdAt: f.createdAt || Date.now(), folderId: fid
+          lat: lat, lon: lon, createdAt: f.createdAt || Date.now(), folderId: fid,
+          status: statusOf(f)
         };
         var incPhotos = photosOf(f);
         if (incPhotos.length) inc.photos = incPhotos;
@@ -3530,8 +5335,7 @@
       if (!rows.length) throw new Error("empty");
 
       /* 예전 형식(폴더 열 없음) 기본 순서 */
-      var idx = { name: 0, folder: -1, memo: 1, code: 2, E: 3, N: 4, z: 5, lat: 6, lon: 7, createdAt: 8 };
-      var start = 0;
+      var idx = { name: 0, folder: -1, memo: 1, code: 2, E: 3, N: 4, z: 5, lat: 6, lon: 7, createdAt: 8 };      var start = 0;
       if (/시설물명|시설명|name|폴더|folder/i.test(rows[0].join(","))) {
         start = 1;
         idx = { name: -1, folder: -1, memo: -1, code: -1, E: -1, N: -1, z: -1, lat: -1, lon: -1, createdAt: -1 };
@@ -3570,7 +5374,10 @@
         });
       }
     }
-    if (!incoming.length) { toast("불러올 시설을 찾지 못했습니다."); return; }
+    if (!incoming.length) {
+      if (addedSurveys) { toast("조사 기록 " + addedSurveys + "건을 불러왔습니다."); return; }
+      toast("불러올 시설을 찾지 못했습니다."); return;
+    }
 
     var list = loadFacilities();
     var added = 0;
@@ -3586,12 +5393,185 @@
     saveFacilities(list);
     state.editingId = null; state.editDraft = null;
     refreshFolderUI();
-    toast("불러오기 완료 · 새로 " + added + "곳 (건너뜀 " + (incoming.length - added) + ")");
+    toast("불러오기 완료 · 새로 " + added + "곳 (건너뜀 " + (incoming.length - added) + ")" +
+      (addedSurveys ? " · 조사 " + addedSurveys + "건" : ""));
   }
 
   /* ===================================================================
      7. 초기화 · 이벤트
      =================================================================== */
+
+  /* ===================================================================
+     9. 브라우저 뒤로가기 · 앞으로가기 (탭 · 시트 · 라이트박스)
+        - 앱 안에서 화면이 바뀔 때마다 기록을 하나 남기고, 뒤로/앞으로를
+          누르면 그 기록대로 화면을 되돌린다. (사이트를 벗어나지 않는다)
+        - 주소의 ?name=&epsg=... 공유 링크는 그대로 보존한다.
+     =================================================================== */
+  var nav = {
+    ready: false,     /* 처음 기록(replaceState)을 남겼는지 */
+    restoring: false, /* popstate로 화면을 되돌리는 중 — 새 기록을 남기지 않는다 */
+    skip: 0,          /* 우리가 부른 history.back() 때문에 오는 popstate는 건너뛴다 */
+    pending: 0,       /* 우리가 부른 back()이 아직 처리되지 않았다 */
+    queued: null,     /* 그 사이에 요청된 push — back() 처리 뒤에 적용한다 */
+    depth: 0          /* 처음 화면부터 지금까지 쌓인 기록 수 */
+  };
+
+  var NAV_WRAP = { register: "addCard", survey: "surveyCard", share: "sheetWrap", move: "moveSheet", help: "helpSheet", lightbox: "lbWrap" };
+  var NAV_ORDER = ["register", "survey", "share", "move", "help", "lightbox"];
+
+  function navOpenWrap(name) {
+    var id = NAV_WRAP[name];
+    var el = id ? $(id) : null;
+    return !!(el && !el.classList.contains("hidden"));
+  }
+
+  function navModals() {
+    var out = [];
+    for (var i = 0; i < NAV_ORDER.length; i++) if (navOpenWrap(NAV_ORDER[i])) out.push(NAV_ORDER[i]);
+    return out;
+  }
+
+  /* 열려 있는 창이 하나라도 있으면 뒤 배경은 스크롤하지 않는다 */
+  function refreshBodyScroll() {
+    var any = false;
+    for (var i = 0; i < NAV_ORDER.length; i++) { if (navOpenWrap(NAV_ORDER[i])) { any = true; break; } }
+    try { document.body.style.overflow = any ? "hidden" : ""; } catch (e) {}
+  }
+
+  function navUrl() {
+    try { return location.pathname + location.search + (location.hash || ""); }
+    catch (e) { return location.href; }
+  }
+
+  function navState(extra) {
+    var s = { __gmv: 1, depth: nav.depth, tab: state.tab, modals: navModals() };
+    if (extra) {
+      for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) s[k] = extra[k];
+    }
+    return s;
+  }
+
+  function navInit() {
+    window.addEventListener("popstate", navOnPop);
+    try {
+      nav.ready = true;
+      nav.depth = 0;
+      history.replaceState(navState(), "", navUrl());
+    } catch (e) { nav.ready = false; }
+  }
+
+  function navPush(extra) {
+    if (!nav.ready || nav.restoring) return;
+    /* back()이 아직 처리되지 않았으면 지금 push 하지 않는다.
+       그렇지 않으면 방금 부른 back()이 새 기록을 가리켜 화면과 기록이 어긋난다. */
+    if (nav.pending > 0) { nav.queued = extra || true; return; }
+    try {
+      nav.depth++;
+      history.pushState(navState(extra), "", navUrl());
+    } catch (e) { nav.depth--; }
+  }
+
+  function navFlush() {
+    if (nav.pending > 0 || nav.queued === null) return;
+    var q = nav.queued;
+    nav.queued = null;
+    navPush(q === true ? null : q);
+  }
+
+  function navReplace(extra) {
+    if (!nav.ready || nav.restoring) return;
+    try { history.replaceState(navState(extra), "", navUrl()); } catch (e) {}
+  }
+
+  /* 사용자가 닫기(X · 바깥 누르기 · Esc)를 눌렀을 때 — 기록도 함께 되돌린다 */
+  function navPop(name) {
+    if (!nav.ready || nav.restoring || nav.depth <= 0) return;
+    var s = null;
+    try { s = history.state; } catch (e) { s = null; }
+    if (!s || !s.__gmv || (s.modals || []).indexOf(name) < 0) return;
+    nav.skip++;
+    nav.pending++;
+    nav.depth--;
+    try { history.back(); }
+    catch (e) { nav.skip--; nav.pending--; nav.depth++; }
+  }
+
+  function navOnPop(ev) {
+    if (!nav.ready) return;
+    if (nav.skip > 0) {
+      nav.skip--;
+      if (nav.pending > 0) nav.pending--;
+      navFlush();
+      return;
+    }
+    var s = ev ? ev.state : null;
+    if (!s || !s.__gmv) { nav.depth = 0; return; }
+    nav.depth = s.depth || 0;
+    navApply(s);
+  }
+
+  function facilityObject(id) {
+    if (!id) return null;
+    var list = loadFacilities();
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      if (f.id === id) {
+        return {
+          id: f.id, name: f.name, memo: f.memo || "", code: f.code,
+          E: f.E, N: f.N, z: f.z, swapped: !!f.swapped,
+          lat: f.lat, lon: f.lon, createdAt: f.createdAt,
+          folderId: folderIdOf(f) || null, photos: photosOf(f)
+        };
+      }
+    }
+    return null;
+  }
+
+  function openLightboxFromNav(s) {
+    var arr = null;
+    if (s.lbKind === "add") arr = addPhotos;
+    else if (s.lbKind === "current") arr = state.current ? photosOf(state.current) : null;
+    else if (s.lbKind === "edit") {
+      if (state.editDraft && state.editDraft.id === s.lbFid) arr = state.editDraft.photos;
+      if (!arr) { var f = facilityObject(s.lbFid); arr = f ? f.photos : null; }
+    } else if (s.lbKind === "list") {
+      var f2 = facilityObject(s.lbFid);
+      arr = f2 ? f2.photos : null;
+    } else if (s.lbKind === "sv") {
+      var sv = (s.lbFid === "__live") ? survey : findSurvey(s.lbFid);
+      arr = sv ? surveyPhotosSrc(sv.photos) : null;
+    }
+    if (arr && arr.length) openLightboxNow(arr, s.lbIdx || 0, { kind: s.lbKind, fid: s.lbFid });
+    else closeLightboxNow();
+  }
+
+  function navApply(s) {
+    if (!s || !s.__gmv) return;
+    nav.restoring = true;
+    try {
+      if (s.tab && TAB_VIEW[s.tab] && s.tab !== state.tab) showTab(s.tab);
+      var want = {};
+      (s.modals || []).forEach(function (k) { want[k] = true; });
+      if (!want.lightbox) closeLightboxNow();
+      if (!want.help) closeHelpNow();
+      if (!want.move) closeMoveSheetNow();
+      if (!want.share) closeSheetNow();
+      if (!want.register) closeRegisterNow();
+      if (want.register) openRegisterNow();
+      if (!want.survey) closeSurveyNow();
+      if (want.survey) openSurveyNow();
+      if (want.share) {
+        var sf = facilityObject(s.fid);
+        if (sf) openSheetNow(sf); else closeSheetNow();
+      }
+      if (want.move) { if (!openMoveSheetNow(s.fid)) closeMoveSheetNow(); }
+      if (want.help) openHelpNow();
+      if (want.lightbox) openLightboxFromNav(s);
+    } catch (e) {} finally {
+      nav.restoring = false;
+      refreshBodyScroll();
+    }
+  }
 
   function init() {
     els.crs = $("crs");
@@ -3619,13 +5599,15 @@
     els.facList = $("facList"); els.listEmpty = $("listEmpty"); els.listCard = $("listCard");
     els.listCount = $("listCount"); els.sortBtn = $("sortBtn"); els.clearAllBtn = $("clearAllBtn");
     els.folderChips = $("folderChips"); els.inFolder = $("inFolder");
+    els.flagChips = $("flagChips");
     els.spaceInfo = $("spaceInfo");
     els.folderNew = $("folderNew"); els.newFolderName = $("newFolderName");
 
     els.gpsDot = $("gpsDot"); els.gpsTitle = $("gpsTitle"); els.gpsAcc = $("gpsAcc");
     els.gpsMsg = $("gpsMsg"); els.gpsCoord = $("gpsCoord"); els.gpsBtn = $("gpsBtn");
-    els.gpsTag = $("gpsTag"); els.gpsSaveBtn = $("gpsSaveBtn");
+    els.gpsTag = $("gpsTag"); els.gpsSaveBtn = $("gpsSaveBtn"); els.gpsOffBtn = $("gpsOffBtn");
     els.gpsMiniDot = $("gpsMiniDot"); els.gpsMiniTxt = $("gpsMiniTxt"); els.gpsMiniBtn = $("gpsMiniBtn");
+    els.svName = $("svName"); els.svMemo = $("svMemo"); els.svFolder = $("svFolder");
 
     els.homeList = $("homeList"); els.homeCount = $("homeCount");
     els.homeEmpty = $("homeEmpty"); els.homeClear = $("homeClear");
@@ -3633,8 +5615,10 @@
     els.setCrs = $("setCrs"); els.setCrsHint = $("setCrsHint");
 
     loadSettings();
+    survey = surveyBlank();
     buildCrsSelect();
     buildFolderSelects();
+    stPickSet = initStPick($("inStatusPick"), state.newStatus, function (v) { state.newStatus = v; });
     bindRegionTable();
     refreshMode();
     renderList();
@@ -3693,8 +5677,15 @@
     });
 
     els.gpsBtn.addEventListener("click", function () {
-      if (state.gps.active) { stopGps(); updateGpsView(); renderList(); }
-      else { startGps(); }
+      var g = state.gps;
+      if (g.err) { startGps(); return; }
+      if (g.active && g.lat !== null) { startGps(); return; }   /* 켜진 상태에서는 새로고침 */
+      if (g.active) { stopGps(); updateGpsView(); renderList(); return; }   /* 기다리는 중 → 취소 */
+      startGps();
+    });
+
+    if (els.gpsOffBtn) els.gpsOffBtn.addEventListener("click", function () {
+      stopGps(); updateGpsView(); renderList();
     });
 
     $("gpsSaveBtn").addEventListener("click", function () {
@@ -3712,28 +5703,26 @@
         E: null, N: null, z: null, swapped: false,
         lat: g.lat, lon: g.lon, createdAt: Date.now(),
         folderId: els.inFolder ? (els.inFolder.value || null) : null,
+        status: state.newStatus || "",
         photos: addPhotos.slice()
       };
       list.unshift(gfac);
-      var gok = saveFacilities(list, { quiet: true });
-      var gDropped = false;
-      if (!gok && lastWriteQuota && gfac.photos.length) {
-        gfac.photos = [];
-        gok = saveFacilities(list, { quiet: true });
-        gDropped = !!gok;
-      }
-      if (!gok) {
+      var gok = saveFacilitiesWithPhotos(list, gfac, addPhotos.slice());
+      var gDropped = gok >= 0 && gok < addPhotos.length;
+      var gKept = gok;
+      if (gok < 0) {
         list.shift();
         memFacilities = list;
-        toast(lastWriteQuota ? QUOTA_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
+        toast(lastWriteQuota ? QUOTA_FULL_MSG : "저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.", 4400);
         return;
       }
       els.inName.value = ""; els.inMemo.value = "";
       clearAddPhotos();
+      resetNewStatus();
       els.addState.textContent = "";
       renderList();
       toast(gDropped
-        ? "공간이 부족해 사진 없이 저장했습니다. 사진을 정리한 뒤 수정에서 다시 넣어 주세요."
+        ? photoDropMsg(gKept)
         : ("\"" + name + "\" 저장 완료 (현재 위치)"),
         gDropped ? 4800 : 2200);
     });
@@ -3831,7 +5820,7 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape") return;
       if ($("lbWrap") && !$("lbWrap").classList.contains("hidden")) { closeLightbox(); return; }
-      closeSheet(); closeFolderSheet(); closeMoveSheet(); closeHelp();
+      closeSheet(); closeFolderSheet(); closeMoveSheet(); closeHelp(); closeSurvey();
     });
 
     /* ---------- 사진 ---------- */
@@ -3850,8 +5839,10 @@
         });
       });
     }
-    $("helpBtn").addEventListener("click", openHelp);
-    $("helpBtn2").addEventListener("click", openHelp);
+    var hb = $("helpBtn");
+    if (hb) hb.addEventListener("click", openHelp);
+    var hb2 = $("helpBtn2");
+    if (hb2) hb2.addEventListener("click", openHelp);
     $("helpClose").addEventListener("click", closeHelp);
     $("helpBackdrop").addEventListener("click", closeHelp);
     $("shareOpenBtn").addEventListener("click", function () { if (state.current) openSheet(state.current); });
@@ -3889,6 +5880,43 @@
 
     var goReg = $("goRegisterBtn");
     if (goReg) goReg.addEventListener("click", openRegister);
+
+    /* 색상 메뉴 카드 · 상단 톱니 · 시설물 수 */
+    var goSurvey = $("goSurveyBtn");
+    if (goSurvey) goSurvey.addEventListener("click", openSurvey);
+    var goListBtn = $("goListBtn");
+    if (goListBtn) goListBtn.addEventListener("click", function () { showTab("list"); });
+    var heroGear = $("heroSettingsBtn");
+    if (heroGear) heroGear.addEventListener("click", function () { showTab("settings"); });
+    var homeCountBtn = $("homeCountBtn");
+    if (homeCountBtn) homeCountBtn.addEventListener("click", function () { showTab("list"); });
+
+    /* ---------- 현장조사 시트 ---------- */
+    var svClose = $("surveyClose");
+    if (svClose) svClose.addEventListener("click", closeSurvey);
+    var svBack = $("surveyBackdrop");
+    if (svBack) svBack.addEventListener("click", closeSurvey);
+    var svStart = $("svStartBtn");
+    if (svStart) svStart.addEventListener("click", function () {
+      if (survey && survey.active) surveyStop(); else surveyStart();
+    });
+    var svGpsBtn = $("svGpsBtn");
+    if (svGpsBtn) svGpsBtn.addEventListener("click", function () {
+      if (state.gps.active) { stopGps(); updateGpsView(); renderList(); paintSurvey(); }
+      else startGps();
+    });
+    var svPhotoBtn = $("svPhotoBtn");
+    if (svPhotoBtn) svPhotoBtn.addEventListener("click", function () { var f = $("svPhotoInput"); if (f) f.click(); });
+    var svPhotoIn = $("svPhotoInput");
+    if (svPhotoIn) svPhotoIn.addEventListener("change", function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (file) surveyTakePhoto(file);
+    });
+    var svSaveBtn = $("svSaveBtn");
+    if (svSaveBtn) svSaveBtn.addEventListener("click", surveySave);
+    var svDiscardBtn = $("svDiscardBtn");
+    if (svDiscardBtn) svDiscardBtn.addEventListener("click", surveyDiscard);
     var addFac = $("addFacBtn");
     if (addFac) addFac.addEventListener("click", openRegister);
     var emptyList = $("emptyToList");
@@ -3945,10 +5973,20 @@
     buildSetCrs();
 
     /* 마지막: 첫 화면 + 공유 링크(?name=&epsg=&x=&y=) 처리 */
+    navInit();          /* 뒤로/앞으로가기 기준점 기록 (주소는 그대로) */
+    renderSurveyList();
+    renderTrackCard();
     showTab("home");
     applyUrlParams();
 
     setInterval(function () { if (state.gps.active && state.gps.lat !== null) updateDistance(); }, 5000);
+
+    /* 현장조사 경과 시간 — 1초마다 */
+    setInterval(function () {
+      if (!survey || !survey.active) return;
+      paintSurveyMeter();
+      if (state.tab === "map") paintTrackStats();
+    }, 1000);
   }
 
   function copyText(text, okMsg) {
