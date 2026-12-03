@@ -613,6 +613,7 @@
     font-size:11px; color:#5c6c7e; font-weight:700; margin-top:1px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums;
   }
+  .svRowSub.dim{color:#8b98a8; font-weight:700;}
   .svRowActs{flex:0 0 auto; display:flex; gap:4px;}
   .svRowActs .ibtn.sm{height:32px; padding:0 9px; font-size:11.5px;}
 
@@ -689,6 +690,22 @@
   .svSaveHead{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:900; color:#37424f; margin:0 0 9px;}
   .svSaveHead .ic{width:15px; height:15px; color:#6a25c8;}
 
+  /* ---------- 저장된 조사 기록 패널 (시트 · 시설 탭) ---------- */
+  .svRec{border-top:1px solid var(--line); margin:14px 0 0; padding:12px 0 0;}
+  .svRecHead{display:flex; align-items:center; gap:7px; margin:0 0 1px;}
+  .svRecHead > .ic{width:15px; height:15px; color:#6a25c8; stroke-width:2.1; flex:0 0 auto;}
+  .svRecHead > b{font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:#37424f; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .svRecHead > .countPill{margin-left:auto; flex:0 0 auto;}
+  .svRec .histList{margin-top:4px;}
+  .svRec .emptyBox{margin-top:7px; padding:12px 10px;}
+  .svViewBar{display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:13px; background:#f6f1ff; border:1px solid #e2d4fc; margin:0 0 11px;}
+  .svViewIc{flex:0 0 auto; width:32px; height:32px; border-radius:10px; background:#fff; color:#6a25c8; display:flex; align-items:center; justify-content:center;}
+  .svViewIc .ic{width:16px; height:16px; stroke-width:2.1;}
+  .svViewTxt{flex:1 1 auto; min-width:0;}
+  .svViewTxt b{display:block; font-size:12.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .svViewTxt span{display:block; font-size:10.5px; font-weight:700; color:#6a5b86; margin-top:1px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .svViewBar .ibtn{flex:0 0 auto; height:32px; min-width:auto; padding:0 9px; font-size:11.5px; background:#fff;}
+
   /* ---------- 점검 상태 · 화면 유지 · 내보내기 ---------- */
   .stPill{
     display:inline-flex; align-items:center; gap:3px; flex:0 0 auto;
@@ -728,6 +745,9 @@
   .wakePill .ic{width:10px; height:10px; stroke-width:2.4;}
   .expRow{display:flex; gap:7px; margin-top:8px;}
   .expRow .btn{flex:1 1 0; min-width:0; font-size:12px;}
+  #svViewExp .btn{white-space:nowrap; padding:0 6px; font-size:11.5px; gap:4px;}
+  #svViewExp .btn > span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #svViewExp .btn .ic.s{width:13px; height:13px;}
 
   /* ---------- 시트(공유·도움말·이동) ---------- */
   .sheetWrap{position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center;}
@@ -1232,6 +1252,16 @@
       <button type="button" class="fab" id="addFacBtn">
         <svg class="ic"><use href="#i-plus"/></svg><span>새 시설 등록</span>
       </button>
+
+      <!-- 저장된 조사 기록 (현장조사 창 · 지도 탭과 같은 목록) -->
+      <section class="card" id="listSurveyCard">
+        <div class="cardHead">
+          <h2><span class="cIco cViolet"><svg class="ic"><use href="#i-clipboard-check"/></svg></span>조사 기록</h2>
+          <span class="countPill" id="listSurveyCount">0건</span>
+        </div>
+        <ul class="histList" id="listSurveyList" style="margin-top:2px"></ul>
+        <div class="emptyBox hidden" id="listSurveyEmpty">저장된 조사 기록이 없습니다.<br>홈의 <b>현장조사</b>로 이동한 길과 사진을 기록해 보세요.</div>
+      </section>
     </section>
 
     <!-- ============ 설정 탭 ============ -->
@@ -1511,6 +1541,17 @@
     </div>
     <div class="regBody">
 
+      <div class="svViewBar hidden" id="svViewBar">
+        <span class="svViewIc"><svg class="ic"><use href="#i-clipboard-check"/></svg></span>
+        <div class="svViewTxt">
+          <b id="svViewName">조사 기록</b>
+          <span id="svViewMeta"></span>
+        </div>
+        <button type="button" class="ibtn sm" id="svViewBack">
+          <svg class="ic xs"><use href="#i-list"/></svg><span>목록</span>
+        </button>
+      </div>
+
       <div class="svGps" id="svGps">
         <span class="svIco"><svg class="ic"><use href="#i-gps"/></svg></span>
         <div class="svGpsTxt">
@@ -1535,7 +1576,9 @@
         <svg class="ic"><use href="#i-map"/></svg>지도 타일을 불러오지 못해 간이 궤적으로 표시합니다.
       </p>
 
-      <div class="svActs">
+      <div class="expRow hidden" id="svViewExp"></div>
+
+      <div class="svActs" id="svActs">
         <button type="button" class="btn go" id="svStartBtn">현장조사 시작</button>
         <button type="button" class="btn violet hidden" id="svPhotoBtn">
           <svg class="ic s"><use href="#i-camera"/></svg><span>사진 찍기</span>
@@ -1567,6 +1610,16 @@
           </button>
           <button type="button" class="btn" id="svDiscardBtn">버리기</button>
         </div>
+      </div>
+
+      <div class="svRec" id="svRecSec">
+        <div class="svRecHead">
+          <svg class="ic"><use href="#i-clipboard-check"/></svg>
+          <b>저장된 조사 기록</b>
+          <span class="countPill" id="svRecCount">0건</span>
+        </div>
+        <ul class="histList" id="svRecList"></ul>
+        <div class="emptyBox hidden" id="svRecEmpty">저장된 조사 기록이 없습니다.<br>위에서 조사를 마치고 <b>조사 기록 저장</b>을 누르면 여기에 쌓입니다.</div>
       </div>
 
       <div class="regFootSpace"></div>
@@ -2302,6 +2355,7 @@
 
   var memSurveys = [];
   var survey = null;              /* 지금 기록 중이거나 방금 기록한 조사 */
+  var svView = null;              /* 현장조사 시트에서 미리 보는 저장된 조사 (읽기 전용) */
 
   function surveyBlank() {
     return { active: false, startedAt: 0, endedAt: 0, points: [], photos: [], name: "", memo: "", folderId: "" };
@@ -2725,7 +2779,8 @@
     var e = osmEls(key), rec = osmRec(key);
     if (!e.box || !e.el) return;
     var tgt = (key === "sv")
-      ? ((survey && survey.points && survey.points.length) ? { d: survey } : null)
+      ? (svView && svView.points && svView.points.length ? { d: svView }
+        : ((survey && survey.points && survey.points.length) ? { d: survey } : null))
       : trackTarget();
     var d = tgt && tgt.d;
     if (!d || !d.points || !d.points.length) {
@@ -2840,13 +2895,23 @@
   });
 
   /* ---------- 시트(현장조사) 그리기 ---------- */
+  /* 시트에 보이는 조사 — 저장된 조사를 미리 보는 중이면 그 조사, 아니면 지금 기록 중인 조사 */
+  function svShown() {
+    return svView || survey;
+  }
+
+  function svPhotoFid() {
+    return svView ? (svView.id || "__live") : "__live";
+  }
+
   function surveyElapsed() {
     return survey ? surveyDuration(survey) : 0;
   }
 
   function paintSurveyMeter() {
-    if (!survey) return;
-    var st = surveyStats(survey);
+    var cur = svShown();
+    if (!cur) return;
+    var st = surveyStats(cur);
     var a = $("svDist"), b = $("svTime"), c = $("svPts");
     if (a) a.textContent = fmtDist(st.dist);
     if (b) b.textContent = fmtDur(st.dur);
@@ -2854,10 +2919,12 @@
   }
 
   function renderSurveyThumbs() {
-    var row = $("svPhotoRow");
-    if (!row || !survey) return;
+    var row = $("svPhotoRow"), cur = svShown();
+    if (!row || !cur) return;
     row.innerHTML = "";
-    var phs = survey.photos;
+    var phs = cur.photos || [];
+    var ro = !!svView;               /* 저장된 조사는 사진을 지울 수 없다 */
+    var fid = svPhotoFid();
     for (var i = 0; i < phs.length; i++) {
       (function (idx) {
         var d = document.createElement("div");
@@ -2867,23 +2934,25 @@
         img.setAttribute("draggable", "false");
         img.addEventListener("click", function (ev) {
           ev.stopPropagation();
-          openLightbox(surveyPhotosSrc(phs), idx, { kind: "sv", fid: "__live" });
+          openLightbox(surveyPhotosSrc(phs), idx, { kind: "sv", fid: fid });
         });
         d.appendChild(img);
         var cap = document.createElement("span");
         cap.className = "cap";
         cap.textContent = phs[idx].t ? fmtHM(phs[idx].t) : "";
         d.appendChild(cap);
-        var x = document.createElement("button");
-        x.type = "button"; x.className = "x";
-        x.setAttribute("aria-label", "사진 " + (idx + 1) + " 삭제");
-        x.textContent = "✕";
-        x.addEventListener("click", function (ev) {
-          ev.stopPropagation(); ev.preventDefault();
-          survey.photos.splice(idx, 1);
-          renderSurveyThumbs(); renderSurveyPreview(); renderTrackCard();
-        });
-        d.appendChild(x);
+        if (!ro) {
+          var x = document.createElement("button");
+          x.type = "button"; x.className = "x";
+          x.setAttribute("aria-label", "사진 " + (idx + 1) + " 삭제");
+          x.textContent = "✕";
+          x.addEventListener("click", function (ev) {
+            ev.stopPropagation(); ev.preventDefault();
+            cur.photos.splice(idx, 1);
+            renderSurveyThumbs(); renderSurveyPreview(); renderTrackCard();
+          });
+          d.appendChild(x);
+        }
         row.appendChild(d);
       })(i);
     }
@@ -2896,20 +2965,53 @@
   }
 
   function renderSurveyPreview() {
-    var svg = $("svSvg"), hint = $("svHint");
-    if (!svg || !survey) return;
-    var drew = drawTrack(svg, survey.points, survey.photos, {
+    var svg = $("svSvg"), hint = $("svHint"), cur = svShown();
+    if (!svg || !cur) return;
+    var fid = svPhotoFid();
+    var drew = drawTrack(svg, cur.points, cur.photos, {
       w: 320, h: 150, pad: 14,
-      onPhoto: function (i) { openLightbox(surveyPhotosSrc(survey.photos), i, { kind: "sv", fid: "__live" }); }
+      onPhoto: function (i) { openLightbox(surveyPhotosSrc(cur.photos), i, { kind: "sv", fid: fid }); }
     });
     if (hint) hint.classList.toggle("hidden", !!drew);
     osmPaint("sv");
   }
 
+  /* 시트 위쪽의 저장된 조사 안내줄 */
+  function paintSvViewBar() {
+    var bar = $("svViewBar"), nm = $("svViewName"), meta = $("svViewMeta");
+    if (bar) bar.classList.toggle("hidden", !svView);
+    if (!svView) return;
+    var st = surveyStats(svView);
+    if (nm) nm.textContent = svView.name || "조사 기록";
+    if (meta) {
+      meta.textContent = fmtWhen(svView.startedAt) + " 저장 · " +
+        (st.photos ? "사진 " + st.photos + "장" : "사진 없음");
+    }
+  }
+
   function paintSurveyActions() {
-    if (!survey) return;
     var start = $("svStartBtn"), photo = $("svPhotoBtn"), box = $("svSaveBox");
-    var tag = $("surveyStateTag");
+    var tag = $("surveyStateTag"), acts = $("svActs"), gps = $("svGps"), exp = $("svViewExp");
+    var title = $("surveyTitle");
+    paintSvViewBar();
+    /* 저장된 조사를 보는 중 — 기록·저장 버튼을 감추고 내보내기만 보여 준다 */
+    if (acts) acts.classList.toggle("hidden", !!svView);
+    if (gps) gps.classList.toggle("hidden", !!svView);
+    if (title) title.textContent = svView ? "조사 기록 보기" : "GPS 조사 궤적 기록";
+    if (exp) { exp.innerHTML = ""; exp.classList.add("hidden"); }
+    if (svView) {
+      if (box) box.classList.add("hidden");
+      if (tag) tag.textContent = "저장된 조사";
+      if (exp) {
+        var d = svView;
+        exp.classList.remove("hidden");
+        exp.appendChild(svBtn("GPX 저장", "btn sm", function () { exportSurveyGpx(d); }, "i-download"));
+        exp.appendChild(svBtn("GRS80 CSV", "btn sm", function () { exportSurveyCsv(d); }, "i-table"));
+        exp.appendChild(svBtn("삭제", "btn sm", function () { deleteSurvey(d.id); }, "i-trash"));
+      }
+      return;
+    }
+    if (!survey) return;
     if (start) {
       start.className = "btn " + (survey.active ? "stop" : "go");
       start.textContent = survey.active ? "현장조사 종료" : (survey.points.length ? "이어서 기록" : "현장조사 시작");
@@ -3069,7 +3171,9 @@
     if (!confirm("\"" + s.name + "\" 조사 기록을 지웁니다.\n사진과 궤적이 함께 지워집니다. 계속할까요?")) return;
     saveSurveys(loadSurveys().filter(function (x) { return x.id !== id; }));
     if (state.surveyView === id) state.surveyView = null;
-    renderSurveyList();
+    /* 지금 미리 보던 기록을 지웠으면 시트를 기록 화면으로 되돌린다 */
+    if (svView && svView.id === id) { svView = null; paintSurvey(); }
+    renderSurveyLists();
     renderTrackCard();
     toast("조사 기록을 지웠습니다.");
   }
@@ -3183,54 +3287,110 @@
     }
   }
 
-  function renderSurveyList() {
-    var ul = $("surveyList");
-    if (!ul) return;
-    var list = loadSurveys().sort(function (a, b) {
+  /* ---------- 저장된 조사 기록 목록 (현장조사 시트 · 지도 탭 · 시설 탭 공통) ---------- */
+  function surveyListSorted() {
+    return loadSurveys().sort(function (a, b) {
       return (b.endedAt || b.startedAt || 0) - (a.endedAt || a.startedAt || 0);
     });
-    var cnt = $("surveyCount"), empty = $("surveyEmpty");
+  }
+
+  function surveyRowNode(s, mode) {
+    var st = surveyStats(s);
+    var li = document.createElement("li");
+    li.className = "svRow";
+    li.setAttribute("data-id", s.id);
+
+    var ic = document.createElement("span");
+    ic.className = "svRowIc";
+    ic.appendChild(icSvg("i-route", "ic s"));
+    li.appendChild(ic);
+
+    var body = document.createElement("div");
+    body.className = "svRowBody";
+    var nm = document.createElement("div");
+    nm.className = "svRowName";
+    nm.textContent = s.name;
+    var sub = document.createElement("div");
+    sub.className = "svRowSub";
+    sub.textContent = fmtDist(st.dist) + " · " + fmtDur(st.dur) +
+      (st.photos ? " · 사진 " + st.photos + "장" : "");
+    var when = document.createElement("div");
+    when.className = "svRowSub dim";
+    when.textContent = fmtWhen(s.startedAt) + (s.endedAt ? " ~ " + fmtHM(s.endedAt) : "");
+    body.appendChild(nm); body.appendChild(sub); body.appendChild(when);
+    li.appendChild(body);
+
+    var acts = document.createElement("div");
+    acts.className = "svRowActs";
+    acts.appendChild(svBtn("보기", "ibtn sm", function () {
+      if (mode === "map") mapViewSurvey(s.id);   /* 지도 탭 — 바로 위 궤적 카드에서 보여 준다 */
+      else openSurveyView(s.id);                  /* 시설 탭 · 현장조사 시트 — 시트에서 미리 보기 */
+    }));
+    acts.appendChild(svBtn("삭제", "ibtn sm", function () { deleteSurvey(s.id); }));
+    li.appendChild(acts);
+    return li;
+  }
+
+  /* 한 목록을 다시 그린다 — 빈 상태 · 건수 표시도 함께 */
+  function fillSurveyList(ulId, emptyId, countId, limit, mode) {
+    var ul = $(ulId);
+    if (!ul) return 0;
+    var list = surveyListSorted();
+    var cnt = $(countId), empty = $(emptyId);
     if (cnt) cnt.textContent = list.length + "건";
     ul.innerHTML = "";
-    list.slice(0, 30).forEach(function (s) {
-      var st = surveyStats(s);
-      var li = document.createElement("li");
-      li.className = "svRow";
-      li.setAttribute("data-id", s.id);
-
-      var ic = document.createElement("span");
-      ic.className = "svRowIc";
-      ic.appendChild(icSvg("i-route", "ic s"));
-      li.appendChild(ic);
-
-      var body = document.createElement("div");
-      body.className = "svRowBody";
-      var nm = document.createElement("div");
-      nm.className = "svRowName";
-      nm.textContent = s.name;
-      var sub = document.createElement("div");
-      sub.className = "svRowSub";
-      sub.textContent = fmtDist(st.dist) + " · " + fmtDur(st.dur) +
-        (st.photos ? " · 사진 " + st.photos + "장" : "") + " · " + fmtWhen(s.startedAt);
-      body.appendChild(nm); body.appendChild(sub);
-      li.appendChild(body);
-
-      var acts = document.createElement("div");
-      acts.className = "svRowActs";
-      acts.appendChild(svBtn("보기", "ibtn sm", function () {
-        state.surveyView = s.id;
-        showTab("map");
-        renderTrackCard();
-        var card = $("trackCard");
-        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
-      }));
-      acts.appendChild(svBtn("삭제", "ibtn sm", function () { deleteSurvey(s.id); }));
-      li.appendChild(acts);
-
-      ul.appendChild(li);
-    });
+    list.slice(0, limit || 30).forEach(function (s) { ul.appendChild(surveyRowNode(s, mode)); });
     if (empty) empty.classList.toggle("hidden", list.length > 0);
+    return list.length;
   }
+
+  /* 세 곳(현장조사 시트 · 지도 탭 · 시설 탭)을 한 번에 맞춘다 */
+  function renderSurveyLists() {
+    fillSurveyList("surveyList", "surveyEmpty", "surveyCount", 30, "map");
+    fillSurveyList("svRecList", "svRecEmpty", "svRecCount", 50, "sheet");
+    fillSurveyList("listSurveyList", "listSurveyEmpty", "listSurveyCount", 30, "sheet");
+  }
+
+  /* 지도 탭 목록 — 고른 조사를 바로 위 궤적 카드에 띄운다 */
+  function mapViewSurvey(id) {
+    state.surveyView = id;
+    showTab("map");
+    renderTrackCard();
+    var card = $("trackCard");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function renderSurveyList() { renderSurveyLists(); }
+
+  /* 저장된 조사를 현장조사 시트에서 바로 본다 */
+  function openSurveyView(id) {
+    var s = findSurvey(id);
+    if (!s) { toast("조사 기록을 찾지 못했습니다."); renderSurveyLists(); return; }
+    state.surveyView = id;
+    svView = s;
+    if (navOpenWrap("survey")) {
+      navReplace({ svView: id });
+    } else {
+      if (!openSurveyNow()) { svView = null; return; }
+      navPush({ svView: id });
+    }
+    renderSurveyLists();
+    renderTrackCard();
+    paintSurvey();
+    osmInvalidate("sv");
+    var body = document.querySelector("#surveyCard .regBody");
+    if (body) { try { body.scrollTop = 0; } catch (e) {} }
+  }
+
+  /* 미리 보기에서 목록(기록 화면)으로 돌아간다 */
+  function svViewBack() {
+    if (!svView) return;
+    svView = null;
+    navReplace();
+    paintSurvey();
+    renderSurveyLists();
+  }
+
 
   /* ---------- 현장조사 시트 열기/닫기 (뒤로가기 기록 포함) ---------- */
   function openSurveyNow() {
@@ -3240,6 +3400,7 @@
     buildSvFolder();
     el.classList.remove("hidden");
     refreshBodyScroll();
+    renderSurveyLists();
     paintSurvey();
     osmInvalidate("sv");
     return true;
@@ -3249,6 +3410,7 @@
     var el = $("surveyCard");
     if (!el || el.classList.contains("hidden")) return;
     el.classList.add("hidden");
+    svView = null;
     refreshBodyScroll();
   }
 
@@ -4576,7 +4738,7 @@
     try { window.scrollTo({ top: 0, behavior: (opt && opt.smooth) ? "smooth" : "auto" }); }
     catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
     if (name === "home") renderHome();
-    if (name === "list") renderList();
+    if (name === "list") { renderList(); renderSurveyLists(); }
     if (name === "map") { updateGpsView(); renderTrackCard(); paintTrackStats(); paintTrackSvg(); osmInvalidate("track"); }
     if (name === "settings") { syncSetCrs(); renderFolderMgr(); }
     /* 탭이 바뀌면 브라우저 기록을 남긴다 (뒤로/앞으로로 탭을 오가도록) */
@@ -5570,7 +5732,10 @@
       if (!want.register) closeRegisterNow();
       if (want.register) openRegisterNow();
       if (!want.survey) closeSurveyNow();
-      if (want.survey) openSurveyNow();
+      if (want.survey) {
+        svView = s.svView ? findSurvey(s.svView) : null;   /* 보기로 열었던 기록이면 그대로 되살린다 */
+        openSurveyNow();
+      }
       if (want.share) {
         var sf = facilityObject(s.fid);
         if (sf) openSheetNow(sf); else closeSheetNow();
@@ -5907,6 +6072,8 @@
     if (svClose) svClose.addEventListener("click", closeSurvey);
     var svBack = $("surveyBackdrop");
     if (svBack) svBack.addEventListener("click", closeSurvey);
+    var svViewBackBtn = $("svViewBack");
+    if (svViewBackBtn) svViewBackBtn.addEventListener("click", svViewBack);
     var svStart = $("svStartBtn");
     if (svStart) svStart.addEventListener("click", function () {
       if (survey && survey.active) surveyStop(); else surveyStart();
@@ -5985,7 +6152,7 @@
 
     /* 마지막: 첫 화면 + 공유 링크(?name=&epsg=&x=&y=) 처리 */
     navInit();          /* 뒤로/앞으로가기 기준점 기록 (주소는 그대로) */
-    renderSurveyList();
+    renderSurveyLists();
     renderTrackCard();
     showTab("home");
     applyUrlParams();
