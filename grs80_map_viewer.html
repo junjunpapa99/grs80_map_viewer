@@ -7,6 +7,42 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <title>현장조사 및 시설물 위치 관리 · GRS80 좌표</title>
+
+<!-- Google Analytics 4 (GA4) 방문 통계 · 측정 ID G-RCDLTCK3PV
+     링크 주소(.github.io)에서 열렸을 때만 동작하고, 로컬 파일·미리보기 테스트는 집계하지 않는다.
+     통계가 막혀 있거나 오프라인이어도 앱 동작에는 아무 영향이 없도록 전부 try/catch로 감쌌다. -->
+<script>
+(function () {
+  try {
+    var host = String(location.hostname || "").toLowerCase();
+    if (!/\.github\.io$/.test(host)) return;   /* 링크 주소에서만 통계 수집 */
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-RCDLTCK3PV");
+
+    /* gtag.js 는 비동기로 내려받는다. 실패해도(차단·오프라인·광고 차단기)
+       앱에는 아무 오류도 생기지 않도록 onerror 를 비워 둔다. */
+    function loadGtag() {
+      try {
+        if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-RCDLTCK3PV";
+        s.onerror = function () {
+          try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        };
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) {}
+    }
+    /* 현장에서 오프라인으로 열거나 잠시 실패해도, 연결이 돌아오면 통계만 이어서 보낸다. */
+    try { window.addEventListener("online", loadGtag); } catch (e) {}
+    if (navigator.onLine === false) return;
+    loadGtag();
+  } catch (e) { /* 통계 오류는 앱을 멈추지 않는다 */ }
+})();
+</script>
 <style>
   :root{
     --bg:#edf3fb; --card:#ffffff; --ink:#101a24; --muted:#5b6b7d; --line:#e3eaf3;
@@ -4743,6 +4779,10 @@
     if (name === "settings") { syncSetCrs(); renderFolderMgr(); }
     /* 탭이 바뀌면 브라우저 기록을 남긴다 (뒤로/앞으로로 탭을 오가도록) */
     if (tabChanged) {
+      /* GA4 통계: 탭 조회 이벤트 (통계 코드가 없거나 실패해도 앱 동작에는 영향 없음) */
+      try {
+        if (typeof window.gtag === "function") window.gtag("event", "tab_view", { tab_name: name });
+      } catch (e) {}
       if (opt && opt.replace) navReplace();
       else navPush();
     }
