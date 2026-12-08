@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장조사 및 시설물 위치 관리 · GRS80 좌표</title>
+<link rel="canonical" href="grs80_map_viewer.html">
+<meta http-equiv="refresh" content="0; url=grs80_map_viewer.html">
+<style>
+  html,body{margin:0;height:100%;background:#0f3d2e;color:#eaf7f1;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  .wrap{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+  .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#7fe0b0;
+    border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  p{margin:0;font-size:14px;opacity:.85}
+  a{color:#a9f0cd}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="spin"></div>
+  <p>앱을 불러오는 중…</p>
+  <p><a href="grs80_map_viewer.html">바로 열기</a></p>
+</div>
+<script>
+  (function () {
+    var target = "grs80_map_viewer.html" + location.search + location.hash;
+    location.replace(target);
+  })();
+</script>
+</body>
+</html>
